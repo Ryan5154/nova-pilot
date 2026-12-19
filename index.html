@@ -401,7 +401,7 @@ function render(){
   h += `<div class="abs" style="left:168px;top:534px;width:272px;height:54px;box-sizing:border-box;border:3px solid ${SC[1]};border-radius:30px;background:#0a0f26;box-shadow:0 0 12px ${SC[0]}88;display:flex;align-items:center;justify-content:center;gap:10px;font-size:27px;font-weight:700;white-space:nowrap;overflow:hidden;color:${SC[1]};pointer-events:none"><span style="font-size:30px;line-height:1">★</span><span>Score du jour</span></div>`;
   h += box("abs",505,392,2,180,"","background:#2fa8ff99");
   const neg = state.scoreDelta<0, n=Math.abs(state.scoreDelta);
-  if (state.scoreDelta!=null) h += `<svg class="abs" style="left:558px;top:430px" width="60" height="70" viewBox="0 0 60 70" fill="${neg?'#ff1f2f':'#1fff5a'}" ${neg?'':'transform="scale(1,-1)"'}><path d="M20 0h20v36h16L30 70 4 36h16z"/></svg>`;
+  if (state.scoreDelta!=null) h += `<svg class="abs" style="left:558px;top:453px" width="60" height="70" viewBox="0 0 60 70" fill="${neg?'#ff1f2f':'#1fff5a'}" ${neg?'':'transform="scale(1,-1)"'}><path d="M20 0h20v36h16L30 70 4 36h16z"/></svg>`;
   if (state.scoreDelta==null){ /* compte neuf : rien à afficher */ }
   else if (state.scoreDelta===0){
     h += T(643,470,"Ton score est stable",29,"","md") + T(643,510,"par rapport à hier",29,"","md");
@@ -472,16 +472,7 @@ function render(){
   h += T(300,1439,`Voir mon Analyse complète <span style="font-size:36px;margin-left:8px">→</span>`,33,"pointer-events:none"+(L?";filter:blur(3px)":""),"sb");
   if (L){ h += `<div class="abs" style="left:112px;top:1408px;width:56px;height:62px;pointer-events:none">${ICONS.lock("#fff")}</div><div class="abs" style="left:66px;top:1486px;width:808px;text-align:center;font-size:25px;pointer-events:none;color:#ffd75a">Essai terminé : passe à Pro pour tout débloquer</div>`; }
 
-  { const ex = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--ex"))||0;
-    if (ex >= 230){ const s = state.site || {}, dr = s.derniere_reception, hrs = dr ? (Date.now()-new Date(dr))/3600000 : null;
-      const ok = dr && hrs <= 24 && s.en_ligne !== false, col = !dr ? "#ffc83d" : ok ? "#2dff6e" : "#ff4a5a";
-      const t1 = !dr ? "En attente de la première donnée" : s.en_ligne === false ? "Ton site ne répond plus" : hrs > 24 ? "Données anciennes" : "Ton site est connecté";
-      const t2 = !dr ? "Installe le code de suivi (Paramètres › Connexion)" : "Dernière donnée reçue : " + ago(dr);
-      h += box("card c-sky",22,1532,896,Math.min(140,ex-80),"");
-      h += `<i class="abs" style="left:64px;top:${1532+Math.min(140,ex-80)/2-14}px;width:28px;height:28px;border-radius:50%;background:${col};box-shadow:0 0 14px ${col}"></i>`;
-      h += T(120,1532+Math.min(140,ex-80)/2-34,t1,32,"","b",'data-fit="740"');
-      h += T(120,1532+Math.min(140,ex-80)/2+12,t2,25,"opacity:.85","md",'data-fit="740"'); } }
-  document.getElementById("view-accueil").innerHTML = h;
+  document.getElementById("view-accueil").innerHTML = h; vstretch(document.getElementById("view-accueil"), 188, 1396, window._ex||0, 482);
 
   // Header dynamique
   const av = document.getElementById("avatar");
@@ -590,7 +581,7 @@ function renderParametres(){
   h += `<button class="card pcard clk p-orange" data-sub="pro" style="left:28px;top:1372px;width:886px;height:120px;border-radius:46px"></button>`;
   h += ico(ICONS.crown(),84,1398,76,68);
   h += T(200,1396,"Abonnement Pro",40,"","b",'data-fit="560"');
-  h += T(200,1446,"1 mois = 30 jours · paiement Mobile Money",25,"opacity:.9","md",'data-fit="640"');
+  h += T(200,1446,"5 000 FCFA pour 1 mois · Mobile Money",25,"opacity:.9","md",'data-fit="590"');
   h += CH(858,1432,37,"#ffb83a",3);
   h += "</div>";
 
@@ -614,7 +605,7 @@ const PERIODES = ["7 derniers jours","30 derniers jours","90 derniers jours"];
 try { const m = localStorage.getItem("np_mode"); if (m==="saas" || m==="boutique") state.mode = m; } catch(e){}
 
 /* ---------- formats ---------- */
-const KF = n => { n = Number(n)||0; const a = Math.abs(n); if (a >= 1e6) return (Math.round(n/1e5)/10).toString().replace(".",",") + " M"; if (a >= 1e4) return (Math.round(n/100)/10).toString().replace(".",",") + " K"; return NB(Math.round(n)); };
+const KF = n => { n = Number(n)||0; const a = Math.abs(n); if (a >= 1e6) return (Math.round(n/1e5)/10).toString().replace(".",",") + "M"; if (a >= 1e4) return (Math.round(n/100)/10).toString().replace(".",",") + "K"; return NB(Math.round(n)); };
 const NB = n => (n==null ? "0" : Number(n).toLocaleString("fr-FR")).replace(/[  ]/g," ");
 const PC = n => (n==null ? "0" : String(n).replace(".",",")) + " %";
 const MN = n => KF(n) + " " + state.devise;
@@ -708,9 +699,8 @@ function DEF(mode){
       banner:"people", title:"Visiteurs", sub:"Découvrez d'où viennent vos visiteurs et comment ils évoluent",
       kpis:[
         { label:["Visiteurs uniques"],  icon:ICONS.users("#35b8ff"), theme:"blue",   type:"num" },
-        { label:["Visiteurs mobiles"],  icon:AI.userplus("#35b8ff"), theme:"blue",   type:"num" },
-        { label:["Trafic mondial"],     icon:AI.globe("#4dffb0"),    theme:"green",  type:"pct" },
-        { label:["Nouveaux visiteurs"], icon:AI.bars3(),             theme:"purple", type:"pct" }
+        { src:2, label:["Trafic mondial"],     icon:AI.globe("#4dffb0"),    theme:"green",  type:"pct" },
+        { src:3, label:["Nouveaux visiteurs"], icon:AI.bars3(),             theme:"purple", type:"pct" }
       ],
       chart:{ title:"Évolution des visiteurs", def:{n:5,max:20000,f:"num"}, border:"#8a4dff", colors:["#e04dff","#1ad8ff"], legend:["Cette période","Période précédente"] },
       conseil:(D)=> D.conseilPct==null ? `Pas encore assez de données pour comparer avec la période précédente. Continuez à publier du contenu pour attirer des visiteurs.` : D.conseilPct<0 ? `Vos visiteurs ont baissé de ${PC(-D.conseilPct)} par rapport à la période précédente. Regardez vos sources de trafic.` : `Vos visiteurs ont augmenté de ${PC(D.conseilPct)} par rapport à la période précédente. Continuez à publier du contenu attrayant pour attirer encore plus de visiteurs.`
@@ -728,8 +718,9 @@ function DEF(mode){
       ],
       chart:{ title: S ? "Conversion des inscriptions" : "Conversion des achats", def:{n:6,max:10,f:"pct"}, border:"#2a6dff", colors:["#e04dff","#1ad8ff"], legend:["Cette période","Période précédente"] },
       types: S ? ["Prospects","Clients"] : ["Visiteurs intéressés","Clients acheteurs"],
-      conseil:(D)=> S ? `Votre taux de conversion est de ${PC(D.conseilPct)}. Améliorez-le en optimisant vos pages d'inscription et d'abonnement.`
-                      : `Votre taux de conversion est de ${PC(D.conseilPct)}. Améliorez-le en optimisant vos pages produits et votre parcours d'achat.`
+      conseil:(D)=> { const c = Number(D.conseilPct); if (D.conseilPct==null || isNaN(c)) return "Pas encore assez de visites pour calculer votre taux de conversion. Dès que des visiteurs arrivent, Jarvis vous dira comment l'améliorer.";
+          const b = c<2 ? "Faible : " : c<5 ? "Correct : " : "Très bon : ";
+          return `Votre taux de conversion est de ${PC(c)}. ` + b + (S ? "bouton d'inscription bien visible et formulaire à 2 champs." : "bouton Acheter visible et livraison affichée tôt."); }
     },
     ventes:{
       banner:"rocket", title: S ? "Abonnements" : "Ventes",
@@ -834,7 +825,7 @@ function kpiCards(top,hh,defs,D,lay){
   const step = 26*hh/230;
   let s = "";
   defs.forEach((k,i) => {
-    const x = 17 + i*(W+gap), kv = (D.kpi && D.kpi[i]) || {}, cx = x+W/2;
+    const x = 17 + i*(W+gap), kv = (D.kpi && D.kpi[k.src!=null?k.src:i]) || {}, cx = x+W/2;
     const big = n>=4 ? 44 : 52, lf = n>=4 ? 22 : 24;
     s += box("card kcard k-"+k.theme,x,top,W,hh);
     s += IC(cx-34,top+hh*L.ic-32,68,64,k.icon,"filter:drop-shadow(0 0 8px #ffffff33)");
@@ -1678,8 +1669,16 @@ const esc = s => String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&l
 const CONTACT = { mtn:"01 51 54 42 08", moov:"01 58 98 53 99", nom:"Nova Pilot" };   // à corriger ici si besoin
 const wa = (msg) => "https://wa.me/229" + CONTACT.mtn.replace(/\s/g,"") + "?text=" + encodeURIComponent(msg || "Bonjour Nova Pilot");
 const TEL = "tel:+229" + CONTACT.moov.replace(/\s/g,"");
-const PRIX_TEXTE = "Le tarif Pro t'est communiqué sur WhatsApp.";
-function srcLabel(k){ return ({facebook:"Facebook",tiktok:"TikTok",whatsapp:"WhatsApp",youtube:"YouTube",google:"Google",direct:"Accès direct",autres:"Autres sources"})[k] || k; }
+const PRIX_TEXTE = "5 000 FCFA pour 1 mois";
+function srcLabel(k){ return ({facebook:"Facebook",instagram:"Instagram",tiktok:"TikTok",whatsapp:"WhatsApp",youtube:"YouTube",google:"Google",bing:"Bing",twitter:"X (Twitter)",telegram:"Telegram",snapchat:"Snapchat",linkedin:"LinkedIn",chrome:"Chrome",safari:"Safari",firefox:"Firefox",edge:"Edge",opera:"Opera",samsung:"Samsung Internet",direct:"Accès direct",autres:"Autres sources"})[k] || k; }
+/* icône d'une source : logos déjà présents pour les 4 grands réseaux, sinon pastille à nous (lettre sur fond coloré) */
+function srcIcon(k){
+  const g = {facebook:0,tiktok:1,whatsapp:2,youtube:3}; if (k in g) return SOURCES[g[k]].ic();
+  const P = {chrome:["C","#2f8cff"],safari:["S","#19b4e8"],firefox:["F","#ff7a2a"],edge:["E","#1fb8a0"],opera:["O","#e8335a"],samsung:["S","#3d5bd9"],instagram:["I","#c43fb0"],
+    snapchat:["S","#e6c200"],twitter:["X","#2a2f3a"],telegram:["T","#2aa3e0"],linkedin:["in","#2b6fc2"],google:["G","#e8553b"],bing:["B","#12a9a0"],direct:["↗","#6a4cff"]};
+  const p = P[k]; if (!p) return AI.globe("#2fd0ff");
+  return `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="${p[1]}"/><circle cx="20" cy="20" r="19" fill="none" stroke="#ffffff55" stroke-width="1.5"/><text x="20" y="27.5" text-anchor="middle" font-size="${p[0].length>1?17:21}" font-weight="800" fill="#fff" font-family="Poppins,Arial,sans-serif">${p[0]}</text></svg>`;
+}
 function flag(code){ return /^[A-Z]{2}$/.test(code||"") && code!=="**" ? String.fromCodePoint(...[...code].map(c=>127397+c.charCodeAt(0))) : "🌍"; }
 function paysNom(code){ if (code==="**") return "Autres pays"; try { return new Intl.DisplayNames(["fr"],{type:"region"}).of(code) || code; } catch(e){ return code; } }
 function ago(iso){ if(!iso) return "jamais"; const s=(Date.now()-new Date(iso))/1000; if(s<90) return "à l'instant"; if(s<3600) return "il y a "+Math.round(s/60)+" min"; if(s<86400) return "il y a "+Math.round(s/3600)+" h"; return "il y a "+Math.round(s/86400)+" j"; }
@@ -1688,7 +1687,7 @@ function srcList(D){
   if (s.length && typeof s[0] === "number") return s.map((p,i)=>({nom:["facebook","tiktok","whatsapp","youtube","autres"][i],pct:p})).filter(x=>x.pct>0);
   return s;
 }
-const TRACKER_TPL = "(function () {\nvar CLE=\"__CLE__\",URL=\"__URL__\";\nfunction ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; }\nvar vid = ls(\"np_vid\"), nouveau = false;\nif (!vid) { vid = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()); ls(\"np_vid\", vid); nouveau = true; }\nvar src = ls(\"np_src\");\nif (!src) { var p = new URLSearchParams(location.search); src = p.get(\"utm_source\") || document.referrer || \"direct\"; ls(\"np_src\", src); }\nvar appareil = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? \"mobile\" : \"ordinateur\";\nfunction send(type, d) {\nd = d || {};\nvar body = JSON.stringify({ cle: CLE, type: type, visiteur: vid, ref: src, appareil: appareil, nouveau: nouveau, page: location.pathname,\nmontant: d.montant, produit: d.produit, niveau: d.niveau, texte: d.texte, duree: d.duree, ref_externe: d.ref });\ntry { if (navigator.sendBeacon && navigator.sendBeacon(URL, new Blob([body], { type: \"text/plain\" }))) return; } catch (e) {}\ntry { fetch(URL, { method: \"POST\", body: body, keepalive: true, headers: { \"Content-Type\": \"text/plain\" } }); } catch (e) {}\n}\nwindow.NovaPilot = window.NovaPilot || {};\nwindow.NovaPilot.track = send;\nsend(\"visite\");\nwindow.addEventListener(\"load\", function () {          // vitesse r\u00e9elle de la page\nsetTimeout(function () {\ntry { var n = performance.getEntriesByType(\"navigation\")[0]; var t = n ? n.loadEventEnd : (performance.timing.loadEventEnd - performance.timing.navigationStart);\nif (t > 0) send(\"performance\", { duree: Math.round(t) }); } catch (e) {}\n}, 0);\n});\nsetInterval(function () { if (!document.hidden) send(\"ping\"); }, 30000);\nwindow.addEventListener(\"error\", function (e) { send(\"incident\", { niveau: \"Moyen\", texte: \"Erreur JavaScript : \" + String(e.message).slice(0, 120) }); });\nwindow.addEventListener(\"unhandledrejection\", function (e) { send(\"incident\", { niveau: \"Moyen\", texte: \"Erreur (promesse) : \" + String(e.reason && e.reason.message || e.reason).slice(0, 120) }); });\n})();";
+const TRACKER_TPL = "(function () {\nvar CLE=\"__CLE__\",URL=\"__URL__\";\nfunction ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; }\nvar TZ=\"Abidjan CI|Accra GH|Adak US|Addis_Ababa ET|Adelaide AU|Aden YE|Algiers DZ|Almaty KZ|Amman JO|Amsterdam NL|Anadyr RU|Anchorage US|Andorra AD|Anguilla AI|Antananarivo MG|Antigua AG|Apia WS|Aqtau KZ|Aqtobe KZ|Araguaina BR|Aruba AW|Ashgabat TM|Asmara ER|Asmera ER|Astrakhan RU|Asuncion PY|Athens GR|Atikokan CA|Atyrau KZ|Auckland NZ|Azores PT|Baghdad IQ|Bahia BR|Bahia_Banderas MX|Bahrain BH|Baku AZ|Bamako ML|Bangkok TH|Bangui CF|Banjul GM|Barbados BB|Barnaul RU|Beirut LB|Belem BR|Belgrade RS|Belize BZ|Berlin DE|Bermuda BM|Beulah US|Bishkek KG|Bissau GW|Blanc-Sablon CA|Blantyre MW|Boa_Vista BR|Bogota CO|Boise US|Bougainville PG|Bratislava SK|Brazzaville CG|Brisbane AU|Broken_Hill AU|Brunei BN|Brussels BE|Bucharest RO|Budapest HU|Buenos_Aires AR|Bujumbura BI|Busingen DE|Cairo EG|Calcutta IN|Cambridge_Bay CA|Campo_Grande BR|Canary ES|Cancun MX|Cape_Verde CV|Caracas VE|Casablanca MA|Catamarca AR|Cayenne GF|Cayman KY|Center US|Ceuta ES|Chagos IO|Chatham NZ|Chicago US|Chihuahua MX|Chisinau MD|Chita RU|Christmas CX|Chuuk FM|Ciudad_Juarez MX|Cocos CC|Colombo LK|Comoro KM|Conakry GN|Copenhagen DK|Cordoba AR|Costa_Rica CR|Coyhaique CL|Creston CA|Cuiaba BR|Curacao CW|Dacca BD|Dakar SN|Damascus SY|Danmarkshavn GL|Dar_es_Salaam TZ|Darwin AU|Dawson CA|Dawson_Creek CA|Denver US|Detroit US|Dhaka BD|Dili TL|Djibouti DJ|Dominica DM|Douala CM|Dubai AE|Dublin IE|Dushanbe TJ|Easter CL|Edmonton CA|Efate VU|Eirunepe BR|El_Aaiun EH|El_Salvador SV|Eucla AU|Fakaofo TK|Famagusta CY|Faroe FO|Fiji FJ|Fort_Nelson CA|Fortaleza BR|Freetown SL|Funafuti TV|Gaborone BW|Galapagos EC|Gambier PF|Gaza PS|Gibraltar GI|Glace_Bay CA|Goose_Bay CA|Grand_Turk TC|Grenada GD|Guadalcanal SB|Guadeloupe GP|Guam GU|Guatemala GT|Guayaquil EC|Guernsey GG|Guyana GY|Halifax CA|Harare ZW|Havana CU|Hebron PS|Helsinki FI|Hermosillo MX|Ho_Chi_Minh VN|Hobart AU|Hong_Kong HK|Honolulu US|Hovd MN|Indianapolis US|Inuvik CA|Iqaluit CA|Irkutsk RU|Isle_of_Man IM|Istanbul TR|Jakarta ID|Jamaica JM|Jayapura ID|Jersey JE|Jerusalem IL|Johannesburg ZA|Juba SS|Jujuy AR|Juneau US|Kabul AF|Kaliningrad RU|Kamchatka RU|Kampala UG|Kanton KI|Karachi PK|Kathmandu NP|Katmandu NP|Kerguelen TF|Khandyga RU|Khartoum SD|Kiev UA|Kigali RW|Kinshasa CD|Kiritimati KI|Kirov RU|Knox US|Kolkata IN|Kosrae FM|Kralendijk BQ|Krasnoyarsk RU|Kuala_Lumpur MY|Kuching MY|Kuwait KW|Kwajalein MH|Kyiv UA|La_Paz BO|La_Rioja AR|Lagos NG|Libreville GA|Lima PE|Lindeman AU|Lisbon PT|Ljubljana SI|Lome TG|London GB|Lord_Howe AU|Los_Angeles US|Louisville US|Lower_Princes SX|Luanda AO|Lubumbashi CD|Lusaka ZM|Luxembourg LU|Macau MO|Maceio BR|Madeira PT|Madrid ES|Magadan RU|Mahe SC|Majuro MH|Makassar ID|Malabo GQ|Maldives MV|Malta MT|Managua NI|Manaus BR|Manila PH|Maputo MZ|Marengo US|Mariehamn AX|Marigot MF|Marquesas PF|Martinique MQ|Maseru LS|Matamoros MX|Mauritius MU|Mayotte YT|Mazatlan MX|Mbabane SZ|Melbourne AU|Mendoza AR|Menominee US|Merida MX|Metlakatla US|Mexico_City MX|Midway UM|Minsk BY|Miquelon PM|Mogadishu SO|Monaco MC|Moncton CA|Monrovia LR|Monterrey MX|Montevideo UY|Monticello US|Montserrat MS|Moscow RU|Muscat OM|Nairobi KE|Nassau BS|Nauru NR|Ndjamena TD|New_Salem US|New_York US|Niamey NE|Nicosia CY|Niue NU|Nome US|Norfolk NF|Noronha BR|Nouakchott MR|Noumea NC|Novokuznetsk RU|Novosibirsk RU|Nuuk GL|Ojinaga MX|Omsk RU|Oral KZ|Oslo NO|Ouagadougou BF|Pago_Pago AS|Palau PW|Panama PA|Paramaribo SR|Paris FR|Perth AU|Petersburg US|Phnom_Penh KH|Phoenix US|Pitcairn PN|Podgorica ME|Pohnpei FM|Pontianak ID|Port-au-Prince HT|Port_Moresby PG|Port_of_Spain TT|Porto-Novo BJ|Porto_Velho BR|Prague CZ|Puerto_Rico PR|Punta_Arenas CL|Pyongyang KP|Qatar QA|Qostanay KZ|Qyzylorda KZ|Rangoon MM|Rankin_Inlet CA|Rarotonga CK|Recife BR|Regina CA|Resolute CA|Reunion RE|Reykjavik IS|Riga LV|Rio_Branco BR|Rio_Gallegos AR|Riyadh SA|Rome IT|Saigon VN|Saipan MP|Sakhalin RU|Salta AR|Samara RU|Samarkand UZ|San_Juan AR|San_Luis AR|San_Marino SM|Santarem BR|Santiago CL|Santo_Domingo DO|Sao_Paulo BR|Sao_Tome ST|Sarajevo BA|Saratov RU|Scoresbysund GL|Seoul KR|Shanghai CN|Simferopol UA|Singapore SG|Sitka US|Skopje MK|Sofia BG|South_Georgia GS|Srednekolymsk RU|St_Barthelemy BL|St_Helena SH|St_Johns CA|St_Kitts KN|St_Lucia LC|St_Thomas VI|St_Vincent VC|Stanley FK|Stockholm SE|Swift_Current CA|Sydney AU|Tahiti PF|Taipei TW|Tallinn EE|Tarawa KI|Tashkent UZ|Tbilisi GE|Tegucigalpa HN|Tehran IR|Tell_City US|Thimphu BT|Thule GL|Tijuana MX|Tirane AL|Tokyo JP|Tomsk RU|Tongatapu TO|Toronto CA|Tortola VG|Tripoli LY|Tucuman AR|Tunis TN|Ulaanbaatar MN|Ulyanovsk RU|Urumqi CN|Ushuaia AR|Ust-Nera RU|Vaduz LI|Vancouver CA|Vatican VA|Vevay US|Vienna AT|Vientiane LA|Vilnius LT|Vincennes US|Vladivostok RU|Volgograd RU|Wake UM|Wallis WF|Warsaw PL|Whitehorse CA|Winamac US|Windhoek NA|Winnipeg CA|Yakutat US|Yakutsk RU|Yangon MM|Yekaterinburg RU|Yerevan AM|Zagreb HR|Zurich CH\";\nfunction pays() {                                   // pays du visiteur (d'apr\u00e8s le fuseau horaire de son appareil)\n  try { var c = (Intl.DateTimeFormat().resolvedOptions().timeZone || \"\").split(\"/\").pop(), t = \"|\" + TZ, i = t.indexOf(\"|\" + c + \" \");\n    if (c && i >= 0) return t.substr(i + c.length + 2, 2); } catch (e) {}\n  try { var l = (navigator.language || \"\").split(\"-\")[1]; if (/^[A-Za-z]{2}$/.test(l || \"\")) return l.toUpperCase(); } catch (e) {}\n  return \"\";\n}\nfunction nomSource() {                              // d'o\u00f9 vient la visite : r\u00e9seau, moteur de recherche, site, ou \u00e0 d\u00e9faut le navigateur\n  var ua = navigator.userAgent || \"\", q = location.search.match(/[?&]utm_source=([^&]+)/i), u = \"\";\n  try { u = q ? decodeURIComponent(q[1]).toLowerCase() : \"\"; } catch (e) {}\n  var h = ((document.referrer || \"\").toLowerCase().match(/^https?:\\/\\/([^\\/?#:]+)/) || [])[1] || \"\";\n  h = h.replace(/^www\\./, \"\"); if (h === location.hostname) h = \"\";\n  var s = u || h, R = [[\"facebook\", /facebook|fbclid|(^|\\.)fb\\./], [\"instagram\", /instagram/], [\"tiktok\", /tiktok/], [\"whatsapp\", /whatsapp|(^|\\.)wa\\.me/],\n    [\"youtube\", /youtube|youtu\\.be/], [\"google\", /google/], [\"bing\", /bing/], [\"twitter\", /twitter|(^|\\.)t\\.co$|(^|\\.)x\\.com$/], [\"telegram\", /telegram|(^|\\.)t\\.me$/],\n    [\"snapchat\", /snapchat/], [\"linkedin\", /linkedin|lnkd\\.in/]];\n  if (s) { for (var i = 0; i < R.length; i++) if (R[i][1].test(s)) return R[i][0]; return s.slice(0, 40); }\n  if (/FBAN|FBAV|FB_IAB/.test(ua)) return \"facebook\";\n  if (/Instagram/.test(ua)) return \"instagram\";\n  if (/musical_ly|BytedanceWebview|TikTok/i.test(ua)) return \"tiktok\";\n  if (/Snapchat/i.test(ua)) return \"snapchat\";\n  if (/EdgA?\\/|Edg\\//.test(ua)) return \"edge\";\n  if (/OPR\\/|Opera/.test(ua)) return \"opera\";\n  if (/SamsungBrowser/.test(ua)) return \"samsung\";\n  if (/Firefox|FxiOS/.test(ua)) return \"firefox\";\n  if (/Chrome|CriOS/.test(ua)) return \"chrome\";\n  if (/Safari/.test(ua)) return \"safari\";\n  return \"direct\";\n}\nvar vid = ls(\"np_vid\"), nouveau = false;\nif (!vid) { vid = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()); ls(\"np_vid\", vid); nouveau = true; }\nvar src = ls(\"np_src\");\nif (!src) { src = nomSource(); ls(\"np_src\", src); }\nvar appareil = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? \"mobile\" : \"ordinateur\", pa = pays();\nfunction send(type, d) {\nd = d || {};\nvar body = JSON.stringify({ cle: CLE, type: type, visiteur: vid, ref: src, source: src, pays: pa, appareil: appareil, nouveau: nouveau, page: location.pathname,\nmontant: d.montant, produit: d.produit, niveau: d.niveau, texte: d.texte, duree: d.duree, ref_externe: d.ref });\ntry { if (navigator.sendBeacon && navigator.sendBeacon(URL, new Blob([body], { type: \"text/plain\" }))) return; } catch (e) {}\ntry { fetch(URL, { method: \"POST\", body: body, keepalive: true, headers: { \"Content-Type\": \"text/plain\" } }); } catch (e) {}\n}\nwindow.NovaPilot = window.NovaPilot || {};\nwindow.NovaPilot.track = send;\nsend(\"visite\");\nwindow.addEventListener(\"load\", function () {          // vitesse r\u00e9elle de la page\nsetTimeout(function () {\ntry { var n = performance.getEntriesByType(\"navigation\")[0]; var t = n ? n.loadEventEnd : (performance.timing.loadEventEnd - performance.timing.navigationStart);\nif (t > 0) send(\"performance\", { duree: Math.round(t) }); } catch (e) {}\n}, 0);\n});\nsetInterval(function () { if (!document.hidden) send(\"ping\"); }, 30000);\nwindow.addEventListener(\"error\", function (e) { send(\"incident\", { niveau: \"Moyen\", texte: \"Erreur JavaScript : \" + String(e.message).slice(0, 120) }); });\nwindow.addEventListener(\"unhandledrejection\", function (e) { send(\"incident\", { niveau: \"Moyen\", texte: \"Erreur (promesse) : \" + String(e.reason && e.reason.message || e.reason).slice(0, 120) }); });\n})();";
 function trackerSnippet(){
   const s = state.site || {};
   return "<script>\n" + TRACKER_TPL.replace("__CLE__", s.cle_publique || "CLE").replace("__URL__", NOVA_CONFIG.url + "/functions/v1/super-task") + "\n</" + "script>";
@@ -1965,7 +1964,7 @@ function sourcesCard(x,y,w,hh,title,icon,D,colors){
   if (!L.length) return s + TC(x+w/2,y+hh/2+30,"Aucune donnée reçue pour l'instant",24,"opacity:.6","md",w-60);
   L.slice(0,5).forEach((src,i) => {
     const ry = y+86+i*41, p = src.pct, known = ["facebook","tiktok","whatsapp","youtube","autres"].indexOf(src.nom);
-    s += IC(x+26,ry-20,40,40, known>=0 ? SOURCES[known].ic() : AI.globe("#2fd0ff"));
+    s += IC(x+26,ry-20,40,40, srcIcon(src.nom));
     s += T(x+86,ry,srcLabel(src.nom),22,"","md",`data-fit="130"`);
     s += `<div class="abs" style="left:${x+222}px;top:${ry-7}px;width:${w-222-88}px;height:14px;border-radius:8px;background:#0a1030;box-shadow:inset 0 0 6px #000a"></div>`;
     s += `<div class="abs" style="left:${x+222}px;top:${ry-7}px;width:${(w-222-88)*Math.min(p,100)/100}px;height:14px;border-radius:8px;background:${colors[i%colors.length]};box-shadow:0 0 10px ${colors[i%colors.length]}"></div>`;
@@ -2010,7 +2009,7 @@ function listeHTML(key){
   if (k === "pays"){ titre = "Pays de provenance"; const L = (D.visiteurs||{}).pays_liste || [];
     rows = L.map(r => `<div style="display:flex;align-items:center;gap:18px;padding:16px 0;border-bottom:2px solid #ffffff1a"><span style="font-size:44px">${flag(r.code)}</span><span style="flex:1;font-weight:600">${esc(paysNom(r.code))}</span><span style="opacity:.8">${r.n} visiteur${r.n>1?"s":""}</span><b style="min-width:110px;text-align:right">${PC(r.pct)}</b></div>`).join(""); total = L.length;
   } else if (k === "sources"){ titre = tab==="conversion" ? "Conversions par source" : "Sources de trafic"; const L = srcList(d);
-    const KN=["facebook","tiktok","whatsapp","youtube","autres"]; const lg = nm => { const q = KN.indexOf(nm); return `<span style="flex:none;width:58px;height:58px;display:block">${q>=0 ? SOURCES[q].ic() : AI.globe("#2fd0ff")}</span>`; };
+    const lg = nm => `<span style="flex:none;width:58px;height:58px;display:block">${srcIcon(nm)}</span>`;
     rows = L.map((r,ix) => `<div style="display:flex;align-items:center;gap:18px;padding:16px 0;border-bottom:2px solid #ffffff1a"><span style="flex:none;width:44px;height:44px;border-radius:50%;background:#16307a;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800">${ix+1}</span>${lg(r.nom)}<span style="flex:1;font-weight:600">${esc(srcLabel(r.nom))}${r.n!=null?`<br><span style="opacity:.75;font-weight:500;font-size:25px">${r.n} visiteur${r.n>1?"s":""}</span>`:""}</span><b style="min-width:110px;text-align:right;font-size:36px">${PC(r.pct)}</b></div>`).join(""); total = L.length;
   } else { titre = "Dysfonctionnements détectés"; const L = (D.pertes||{}).incidents || [];
     const col = {Critique:"#ff2a4a",Moyen:"#ffb020",Info:"#2aa8ff"};
@@ -2205,6 +2204,39 @@ document.addEventListener("click", async e => { const a = e.target.closest('[dat
   const r = await Notification.requestPermission(); const st = document.getElementById("np-pushst"); if (st) st.textContent = pushEtat();
   if (r === "granted"){ setMsg("pm1","✔ C'est activé. Tu verras une alerte dans la barre du haut de ton téléphone.",true); pushShow("Alertes activées","Tu recevras ici tes alertes."); } else setMsg("pm1","Autorisation refusée. Active-la dans les réglages du navigateur.",false); });
 
+/* ---------- Remplissage de la hauteur (téléphones longs) : même style, petits espaces gardés ---------- */
+function vstretch(el, y0, y1, ex, svgC){
+  if (!el || !(ex > 0)) return;
+  const M = y => y <= y0 ? y : y >= y1 ? y + ex : y + ex * (y - y0) / (y1 - y0);
+  [...el.children].forEach(c => {
+    const isSvg = String(c.tagName).toLowerCase() === "svg";
+    if (isSvg && c.getAttribute("height") === "1672") { if (svgC) c.style.transform = `translateY(${(M(svgC) - svgC).toFixed(1)}px)`; return; }
+    const st = c.style; if (!st.top || !/px$/.test(st.top)) return;
+    const top = parseFloat(st.top), cl = c.className && c.className.baseVal === undefined ? String(c.className) : "";
+    const hasH = st.height && /px$/.test(st.height), hh = hasH ? parseFloat(st.height) : (isSvg ? parseFloat(c.getAttribute("height")) : c.offsetHeight);
+    if (/(^|\s)t(\s|$)/.test(cl)) { st.top = M(top).toFixed(1) + "px"; return; }             // texte : top = centre
+    const grand = hasH && (/(^|\s)(card|a-panel|j-head|lockcard)(\s|$)/.test(cl) || (c.tagName === "BUTTON" && hh >= 100));
+    if (grand) { const t2 = M(top), b2 = M(top + hh); st.top = t2.toFixed(1) + "px"; st.height = (b2 - t2).toFixed(1) + "px"; }
+    else { st.top = (M(top + hh / 2) - hh / 2).toFixed(1) + "px"; }                           // icône, rond, bouton : même taille, recentré
+  });
+}
+function jarvisFill(){
+  const v = document.getElementById("view-jarvis"), ex = window._ex || 0; if (!v || ex <= 0) return;
+  const hx = Math.min(90, Math.round(ex * 0.3));                       // en-tête Jarvis un peu plus haut
+  [...v.children].forEach(c => {
+    const st = c.style; if (!st.top || !/px$/.test(st.top)) return;
+    const top = parseFloat(st.top), cl = String(c.className && c.className.baseVal === undefined ? c.className : "");
+    const hasH = st.height && /px$/.test(st.height), hh = hasH ? parseFloat(st.height) : c.offsetHeight;
+    if (/(^|\s)j-head(\s|$)/.test(cl)) { st.height = (hh + hx) + "px"; return; }
+    if (top < 470) { st.top = (top + hx / 2) + "px"; return; }          // robot et titres : restent centrés dans l'en-tête
+    st.top = (top + hx) + "px";                                         // le reste descend
+  });
+  const q = v.querySelectorAll(".jq"); if (!q.length) return;
+  const reste = ex - hx, mg = Math.min(16, Math.round(reste / q.length * 0.25));
+  const add = Math.max(0, Math.min(40, Math.round((reste - mg * q.length) / q.length / 2)));
+  q.forEach(e => { e.style.paddingTop = (24 + add) + "px"; e.style.paddingBottom = (24 + add) + "px"; e.style.marginBottom = (18 + mg) + "px"; });
+}
+
 document.addEventListener("click", e => { const sb = e.target.closest("[data-sub]"); if (sb) openSub(sb.dataset.sub, sb.dataset.back); });
 document.addEventListener("click", e => { const g = e.target.closest("[data-goto]"); if (g) goTab(g.dataset.goto); });
 
@@ -2215,14 +2247,42 @@ NovaData.init();
 (function () {
 var CLE="a194274b87bc0e0106c0bc349c985bf4",URL="https://kmpqpcowvpgogunbacnw.supabase.co/functions/v1/super-task";
 function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; }
+var TZ="Abidjan CI|Accra GH|Adak US|Addis_Ababa ET|Adelaide AU|Aden YE|Algiers DZ|Almaty KZ|Amman JO|Amsterdam NL|Anadyr RU|Anchorage US|Andorra AD|Anguilla AI|Antananarivo MG|Antigua AG|Apia WS|Aqtau KZ|Aqtobe KZ|Araguaina BR|Aruba AW|Ashgabat TM|Asmara ER|Asmera ER|Astrakhan RU|Asuncion PY|Athens GR|Atikokan CA|Atyrau KZ|Auckland NZ|Azores PT|Baghdad IQ|Bahia BR|Bahia_Banderas MX|Bahrain BH|Baku AZ|Bamako ML|Bangkok TH|Bangui CF|Banjul GM|Barbados BB|Barnaul RU|Beirut LB|Belem BR|Belgrade RS|Belize BZ|Berlin DE|Bermuda BM|Beulah US|Bishkek KG|Bissau GW|Blanc-Sablon CA|Blantyre MW|Boa_Vista BR|Bogota CO|Boise US|Bougainville PG|Bratislava SK|Brazzaville CG|Brisbane AU|Broken_Hill AU|Brunei BN|Brussels BE|Bucharest RO|Budapest HU|Buenos_Aires AR|Bujumbura BI|Busingen DE|Cairo EG|Calcutta IN|Cambridge_Bay CA|Campo_Grande BR|Canary ES|Cancun MX|Cape_Verde CV|Caracas VE|Casablanca MA|Catamarca AR|Cayenne GF|Cayman KY|Center US|Ceuta ES|Chagos IO|Chatham NZ|Chicago US|Chihuahua MX|Chisinau MD|Chita RU|Christmas CX|Chuuk FM|Ciudad_Juarez MX|Cocos CC|Colombo LK|Comoro KM|Conakry GN|Copenhagen DK|Cordoba AR|Costa_Rica CR|Coyhaique CL|Creston CA|Cuiaba BR|Curacao CW|Dacca BD|Dakar SN|Damascus SY|Danmarkshavn GL|Dar_es_Salaam TZ|Darwin AU|Dawson CA|Dawson_Creek CA|Denver US|Detroit US|Dhaka BD|Dili TL|Djibouti DJ|Dominica DM|Douala CM|Dubai AE|Dublin IE|Dushanbe TJ|Easter CL|Edmonton CA|Efate VU|Eirunepe BR|El_Aaiun EH|El_Salvador SV|Eucla AU|Fakaofo TK|Famagusta CY|Faroe FO|Fiji FJ|Fort_Nelson CA|Fortaleza BR|Freetown SL|Funafuti TV|Gaborone BW|Galapagos EC|Gambier PF|Gaza PS|Gibraltar GI|Glace_Bay CA|Goose_Bay CA|Grand_Turk TC|Grenada GD|Guadalcanal SB|Guadeloupe GP|Guam GU|Guatemala GT|Guayaquil EC|Guernsey GG|Guyana GY|Halifax CA|Harare ZW|Havana CU|Hebron PS|Helsinki FI|Hermosillo MX|Ho_Chi_Minh VN|Hobart AU|Hong_Kong HK|Honolulu US|Hovd MN|Indianapolis US|Inuvik CA|Iqaluit CA|Irkutsk RU|Isle_of_Man IM|Istanbul TR|Jakarta ID|Jamaica JM|Jayapura ID|Jersey JE|Jerusalem IL|Johannesburg ZA|Juba SS|Jujuy AR|Juneau US|Kabul AF|Kaliningrad RU|Kamchatka RU|Kampala UG|Kanton KI|Karachi PK|Kathmandu NP|Katmandu NP|Kerguelen TF|Khandyga RU|Khartoum SD|Kiev UA|Kigali RW|Kinshasa CD|Kiritimati KI|Kirov RU|Knox US|Kolkata IN|Kosrae FM|Kralendijk BQ|Krasnoyarsk RU|Kuala_Lumpur MY|Kuching MY|Kuwait KW|Kwajalein MH|Kyiv UA|La_Paz BO|La_Rioja AR|Lagos NG|Libreville GA|Lima PE|Lindeman AU|Lisbon PT|Ljubljana SI|Lome TG|London GB|Lord_Howe AU|Los_Angeles US|Louisville US|Lower_Princes SX|Luanda AO|Lubumbashi CD|Lusaka ZM|Luxembourg LU|Macau MO|Maceio BR|Madeira PT|Madrid ES|Magadan RU|Mahe SC|Majuro MH|Makassar ID|Malabo GQ|Maldives MV|Malta MT|Managua NI|Manaus BR|Manila PH|Maputo MZ|Marengo US|Mariehamn AX|Marigot MF|Marquesas PF|Martinique MQ|Maseru LS|Matamoros MX|Mauritius MU|Mayotte YT|Mazatlan MX|Mbabane SZ|Melbourne AU|Mendoza AR|Menominee US|Merida MX|Metlakatla US|Mexico_City MX|Midway UM|Minsk BY|Miquelon PM|Mogadishu SO|Monaco MC|Moncton CA|Monrovia LR|Monterrey MX|Montevideo UY|Monticello US|Montserrat MS|Moscow RU|Muscat OM|Nairobi KE|Nassau BS|Nauru NR|Ndjamena TD|New_Salem US|New_York US|Niamey NE|Nicosia CY|Niue NU|Nome US|Norfolk NF|Noronha BR|Nouakchott MR|Noumea NC|Novokuznetsk RU|Novosibirsk RU|Nuuk GL|Ojinaga MX|Omsk RU|Oral KZ|Oslo NO|Ouagadougou BF|Pago_Pago AS|Palau PW|Panama PA|Paramaribo SR|Paris FR|Perth AU|Petersburg US|Phnom_Penh KH|Phoenix US|Pitcairn PN|Podgorica ME|Pohnpei FM|Pontianak ID|Port-au-Prince HT|Port_Moresby PG|Port_of_Spain TT|Porto-Novo BJ|Porto_Velho BR|Prague CZ|Puerto_Rico PR|Punta_Arenas CL|Pyongyang KP|Qatar QA|Qostanay KZ|Qyzylorda KZ|Rangoon MM|Rankin_Inlet CA|Rarotonga CK|Recife BR|Regina CA|Resolute CA|Reunion RE|Reykjavik IS|Riga LV|Rio_Branco BR|Rio_Gallegos AR|Riyadh SA|Rome IT|Saigon VN|Saipan MP|Sakhalin RU|Salta AR|Samara RU|Samarkand UZ|San_Juan AR|San_Luis AR|San_Marino SM|Santarem BR|Santiago CL|Santo_Domingo DO|Sao_Paulo BR|Sao_Tome ST|Sarajevo BA|Saratov RU|Scoresbysund GL|Seoul KR|Shanghai CN|Simferopol UA|Singapore SG|Sitka US|Skopje MK|Sofia BG|South_Georgia GS|Srednekolymsk RU|St_Barthelemy BL|St_Helena SH|St_Johns CA|St_Kitts KN|St_Lucia LC|St_Thomas VI|St_Vincent VC|Stanley FK|Stockholm SE|Swift_Current CA|Sydney AU|Tahiti PF|Taipei TW|Tallinn EE|Tarawa KI|Tashkent UZ|Tbilisi GE|Tegucigalpa HN|Tehran IR|Tell_City US|Thimphu BT|Thule GL|Tijuana MX|Tirane AL|Tokyo JP|Tomsk RU|Tongatapu TO|Toronto CA|Tortola VG|Tripoli LY|Tucuman AR|Tunis TN|Ulaanbaatar MN|Ulyanovsk RU|Urumqi CN|Ushuaia AR|Ust-Nera RU|Vaduz LI|Vancouver CA|Vatican VA|Vevay US|Vienna AT|Vientiane LA|Vilnius LT|Vincennes US|Vladivostok RU|Volgograd RU|Wake UM|Wallis WF|Warsaw PL|Whitehorse CA|Winamac US|Windhoek NA|Winnipeg CA|Yakutat US|Yakutsk RU|Yangon MM|Yekaterinburg RU|Yerevan AM|Zagreb HR|Zurich CH";
+function pays() {                                   // pays du visiteur (d'après le fuseau horaire de son appareil)
+  try { var c = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").split("/").pop(), t = "|" + TZ, i = t.indexOf("|" + c + " ");
+    if (c && i >= 0) return t.substr(i + c.length + 2, 2); } catch (e) {}
+  try { var l = (navigator.language || "").split("-")[1]; if (/^[A-Za-z]{2}$/.test(l || "")) return l.toUpperCase(); } catch (e) {}
+  return "";
+}
+function nomSource() {                              // d'où vient la visite : réseau, moteur de recherche, site, ou à défaut le navigateur
+  var ua = navigator.userAgent || "", q = location.search.match(/[?&]utm_source=([^&]+)/i), u = "";
+  try { u = q ? decodeURIComponent(q[1]).toLowerCase() : ""; } catch (e) {}
+  var h = ((document.referrer || "").toLowerCase().match(/^https?:\/\/([^\/?#:]+)/) || [])[1] || "";
+  h = h.replace(/^www\./, ""); if (h === location.hostname) h = "";
+  var s = u || h, R = [["facebook", /facebook|fbclid|(^|\.)fb\./], ["instagram", /instagram/], ["tiktok", /tiktok/], ["whatsapp", /whatsapp|(^|\.)wa\.me/],
+    ["youtube", /youtube|youtu\.be/], ["google", /google/], ["bing", /bing/], ["twitter", /twitter|(^|\.)t\.co$|(^|\.)x\.com$/], ["telegram", /telegram|(^|\.)t\.me$/],
+    ["snapchat", /snapchat/], ["linkedin", /linkedin|lnkd\.in/]];
+  if (s) { for (var i = 0; i < R.length; i++) if (R[i][1].test(s)) return R[i][0]; return s.slice(0, 40); }
+  if (/FBAN|FBAV|FB_IAB/.test(ua)) return "facebook";
+  if (/Instagram/.test(ua)) return "instagram";
+  if (/musical_ly|BytedanceWebview|TikTok/i.test(ua)) return "tiktok";
+  if (/Snapchat/i.test(ua)) return "snapchat";
+  if (/EdgA?\/|Edg\//.test(ua)) return "edge";
+  if (/OPR\/|Opera/.test(ua)) return "opera";
+  if (/SamsungBrowser/.test(ua)) return "samsung";
+  if (/Firefox|FxiOS/.test(ua)) return "firefox";
+  if (/Chrome|CriOS/.test(ua)) return "chrome";
+  if (/Safari/.test(ua)) return "safari";
+  return "direct";
+}
 var vid = ls("np_vid"), nouveau = false;
 if (!vid) { vid = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()); ls("np_vid", vid); nouveau = true; }
 var src = ls("np_src");
-if (!src) { var p = new URLSearchParams(location.search); src = p.get("utm_source") || document.referrer || "direct"; ls("np_src", src); }
-var appareil = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "mobile" : "ordinateur";
+if (!src) { src = nomSource(); ls("np_src", src); }
+var appareil = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "mobile" : "ordinateur", pa = pays();
 function send(type, d) {
 d = d || {};
-var body = JSON.stringify({ cle: CLE, type: type, visiteur: vid, ref: src, appareil: appareil, nouveau: nouveau, page: location.pathname,
+var body = JSON.stringify({ cle: CLE, type: type, visiteur: vid, ref: src, source: src, pays: pa, appareil: appareil, nouveau: nouveau, page: location.pathname,
 montant: d.montant, produit: d.produit, niveau: d.niveau, texte: d.texte, duree: d.duree, ref_externe: d.ref });
 try { if (navigator.sendBeacon && navigator.sendBeacon(URL, new Blob([body], { type: "text/plain" }))) return; } catch (e) {}
 try { fetch(URL, { method: "POST", body: body, keepalive: true, headers: { "Content-Type": "text/plain" } }); } catch (e) {}
@@ -2230,7 +2290,7 @@ try { fetch(URL, { method: "POST", body: body, keepalive: true, headers: { "Cont
 window.NovaPilot = window.NovaPilot || {};
 window.NovaPilot.track = send;
 send("visite");
-window.addEventListener("load", function () {
+window.addEventListener("load", function () {          // vitesse réelle de la page
 setTimeout(function () {
 try { var n = performance.getEntriesByType("navigation")[0]; var t = n ? n.loadEventEnd : (performance.timing.loadEventEnd - performance.timing.navigationStart);
 if (t > 0) send("performance", { duree: Math.round(t) }); } catch (e) {}
@@ -2240,7 +2300,6 @@ setInterval(function () { if (!document.hidden) send("ping"); }, 30000);
 window.addEventListener("error", function (e) { send("incident", { niveau: "Moyen", texte: "Erreur JavaScript : " + String(e.message).slice(0, 120) }); });
 window.addEventListener("unhandledrejection", function (e) { send("incident", { niveau: "Moyen", texte: "Erreur (promesse) : " + String(e.reason && e.reason.message || e.reason).slice(0, 120) }); });
 })();
-
 </script>
 </body>
 </html>
