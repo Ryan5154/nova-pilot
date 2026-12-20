@@ -969,7 +969,7 @@ function tabVisiteurs(mode,td,D){
 function funnelCard(mode,x,y,w,hh){
   const M = ((state.analyse.data[mode]||{}).metriques||{}), c = M.c || {};
   const steps = mode==="saas" ? [["Visiteurs",c.uniques,"#4aa8ff"],["Inscrits",c.inscriptions,"#b44bff"],["Abonnés",c.abonnes,"#2dff6e"]] : [["Visiteurs",c.uniques,"#4aa8ff"],["Paniers abandonnés",c.abandons,"#ffb020"],["Acheteurs",c.acheteurs,"#2dff6e"]];
-  let s = panel(x,y,w,hh,"purple") + panelTitle(x,y,AI.target("#c04bff","#7a6bff","#4aa8ff"),"Parcours des visiteurs",w-90);
+  let s = panel(x,y,w,hh,"purple") + panelTitle(x,y,AI.target("#c04bff","#7a6bff","#4aa8ff"),"Parcours des visiteurs",w-150) + `<button class="clk" data-liste="comportement" aria-label="Voir le comportement des visiteurs" style="left:${x}px;top:${y}px;width:${w}px;height:${hh}px;border-radius:40px;background:transparent;border:0;z-index:5"></button><i class="abs" style="left:${x+w-78}px;top:${y+16}px;width:54px;height:54px;border-radius:50%;border:2px solid #2f5fd0;color:#9fd8ff;font-size:34px;font-style:normal;display:flex;align-items:center;justify-content:center;pointer-events:none">›</i>`;
   const top = Math.max(1, ...steps.map(r=>+r[1]||0));
   if (!M.c || !(+steps[0][1])) return s + TC(x+w/2,y+hh/2+26,"Pas encore assez de visiteurs",24,"opacity:.6","md",w-50);
   steps.forEach((r,i) => { const ry = y+112+i*52, bw = Math.max(8,(w-60)*Math.min(1,(+r[1]||0)/top));
@@ -1398,6 +1398,7 @@ const NovaData = (() => {
       await sb.from("jarvis_actions").upsert({ user_id:uid, regle, statut, motif:motif||null, maj:new Date().toISOString() }, { onConflict:"user_id,regle" });
       state.jActions = state.jActions || {}; state.jActions[regle] = { regle, statut }; },
     async historique(j){ if (!sb || !site) return []; const { data } = await sb.rpc("nova_historique", { p_site: site.id, p_jours: j||30 }); return Array.isArray(data) ? data : []; },
+    async comportement(j){ if (!sb || !site) return null; const { data } = await sb.rpc("nova_comportement", { p_site: site.id, p_jours: j||30 }); return data || null; },
     async cleServeur(){ if (!sb || !site) return { erreur:"Aucun site connecté." }; const { data, error } = await sb.rpc("nova_cle_serveur", { p_site: site.id });
       return error ? { erreur:"Impossible de créer la clé pour le moment. Réessaie." } : { cle:data }; },
     async signOutAll(){ if (sb) await sb.auth.signOut({ scope:"global" }); },
@@ -1757,30 +1758,28 @@ const NP2 = {
       <section class="lp-hero">
         <div class="lp-badge"><i></i> Une vision claire. Des décisions éclairées.</div>
         <h1>Prenez le contrôle de <em>votre activité</em> !</h1>
-        <p class="lp-sub">Avec Nova Pilot, surveillez, analysez et optimisez vos performances en toute simplicité.</p>
+        <p class="lp-sub">Nova Pilot est fait pour les <b>SaaS</b> et les <b>boutiques en ligne</b> : voyez vos visiteurs, votre conversion et vos pertes, et laissez Jarvis vous dire quoi faire.</p>
         <ul class="lp-checks"><li>${chk}Comprenez vos données</li><li>${chk}Détectez les problèmes</li><li>${chk}Améliorez vos résultats</li></ul>
         <div class="lp-cta">${CTA("Commencer gratuitement")}<a class="lp-ghost" href="#lp-feat" data-npa="scroll">Découvrir les fonctions</a></div>
-        <div class="lp-note">Essai gratuit 7 jours · Sans carte bancaire</div>
-        <img class="lp-hero-img" src="${IMG.hero}" alt="Le robot Jarvis présente le tableau de bord Nova Pilot">
+        <div class="lp-note">Essai gratuit 7 jours · Sans carte bancaire<br><b>Puis 5 000 FCFA pour 1 mois</b>, payé par Mobile Money</div>
       </section>
 
       <section class="lp-sec" id="lp-feat">
         <div class="lp-grid">
-          ${card(ic.bars,"Analyse approfondie","Visualisez vos performances avec des graphiques clairs et des rapports détaillés.")}
-          ${card(ic.shield,"Détection des anomalies","Repérez rapidement les dysfonctionnements de votre site et évitez les pertes.","v")}
-          ${card(ic.brain,"Jarvis, votre assistant","Recevez des conseils clairs et des recommandations personnalisées, sans jargon.","v")}
-          ${card(ic.bolt,"Optimisation continue","Découvrez les meilleures pistes pour booster vos résultats.")}
+          ${card(ic.bars,"Conversion","Voyez combien de visiteurs deviennent clients, d'où ils viennent et à quelle étape ils partent.")}
+          ${card(ic.shield,"Pertes et dysfonctionnements","Erreurs, lenteurs, pages cassées, paiements échoués : repérez-les avant qu'ils ne vous coûtent des clients.","v")}
+          ${card(ic.brain,"Jarvis, votre assistant","Des conseils pratiques en français, adaptés à chaque écran, sans jargon.","v")}
+          ${card(ic.bolt,"Alertes","Jarvis vous signale dans l'application dès qu'un problème important est détecté.")}
         </div>
-        <div class="lp-up"><img src="${IMG.rocket}" alt="" width="120"><div><h2>Passez à un <em>niveau supérieur</em> !</h2><p>Rejoignez Nova Pilot et donnez un nouvel élan à votre activité dès aujourd'hui.</p></div></div>
+        <div class="lp-up"><div><h2>Passez à un <em>niveau supérieur</em> !</h2><p>Rejoignez Nova Pilot et donnez un nouvel élan à votre activité dès aujourd'hui.</p></div></div>
         <div class="lp-cta c">${CTA("Commencer gratuitement")}</div>
       </section>
 
       <section class="lp-sec lp-two">
         <h2>Passez à la vitesse supérieure avec <em>Nova Pilot</em> !</h2>
         <p class="lp-sub">Transformez vos données en décisions <b>stratégiques</b> et faites grandir votre activité en toute confiance.</p>
-        <img class="lp-lap" src="${IMG.laptop}" alt="Tableau de bord Nova Pilot sur ordinateur">
         <div class="lp-grid">
-          ${card(ic.clock,"Gain de temps","Obtenez des analyses claires en un seul clic.")}
+          ${card(ic.clock,"Gain de temps","Des chiffres clairs, sans configuration compliquée.")}
           ${card(ic.target,"Meilleures décisions","Bénéficiez de conseils pratiques et personnalisés.","v")}
           ${card(ic.shield,"Sécurité renforcée","Vos données sont protégées et votre activité sécurisée.","v")}
           ${card(ic.grow,"Croissance durable","Optimisez vos performances et atteignez vos objectifs.")}
@@ -2039,6 +2038,21 @@ function listeHTML(key){
   } else if (k === "sources"){ titre = tab==="conversion" ? "Conversions par source" : "Sources de trafic"; const L = srcList(d);
     const lg = nm => `<span style="flex:none;width:58px;height:58px;display:block">${srcIcon(nm)}</span>`;
     rows = L.map((r,ix) => `<div style="display:flex;align-items:center;gap:18px;padding:16px 0;border-bottom:2px solid #ffffff1a"><span style="flex:none;width:44px;height:44px;border-radius:50%;background:#16307a;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800">${ix+1}</span>${lg(r.nom)}<span style="flex:1;font-weight:600">${esc(srcLabel(r.nom))}${r.n!=null?`<br><span style="opacity:.75;font-weight:500;font-size:25px">${r.n} visiteur${r.n>1?"s":""}</span>`:""}</span><b style="min-width:110px;text-align:right;font-size:36px">${PC(r.pct)}</b></div>`).join(""); total = L.length;
+  } else if (k === "comportement"){ const S = state.mode==="saas"; titre = "Comportement des visiteurs"; const C = state._comp;
+    if (C === null || C === undefined) return `<div class="sp np-scroll"><div class="ttl">${titre}</div><div class="sc"><p>Chargement…</p></div></div>`;
+    const E = C.etapes || {}, P = C.problemes || {}, ET = [["produit_vu","Ont vu un produit"],["prix_vu","Ont vu les prix"],["panier","Sont allés au panier"],["paiement","Ont commencé à payer"],["commande_ok","Commande réussie"]];
+    const row = (a,b) => `<div style="display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:2px solid #ffffff1a"><span style="min-width:0">${a}</span><b style="white-space:nowrap">${b}</b></div>`;
+    const te = ET.filter(e => E[e[0]] != null).map(e => row(e[1], NB(E[e[0]]) + " visiteur" + (E[e[0]]>1?"s":""))).join("");
+    const cl = (C.clics||[]).map(c => row(esc(c.nom), NB(c.n) + " clic" + (c.n>1?"s":""))).join("");
+    const tm = C.temps_moyen_s; const tt = tm == null ? "—" : (tm >= 60 ? Math.floor(tm/60) + " min " + String(tm%60).padStart(2,"0") + " s" : tm + " s");
+    const pb = [["appels","Appels du site qui échouent"],["erreurs","Erreurs du site"],["fichiers","Images ou fichiers introuvables"],["pages404","Pages introuvables (404)"]].map(e => row(e[1], NB(P[e[0]]||0))).join("");
+    const vide = !te && !cl && tm == null;
+    return `<div class="sp np-scroll"><div class="ttl">${titre}</div><div class="sc">
+      ${vide ? "<p>Pas encore de données. Elles arrivent quand des visiteurs utilisent ton site avec le code de suivi à jour.</p>" : ""}
+      <p><b>Temps moyen passé :</b> ${tt}${C.pages_moyennes ? " · <b>Pages par visite :</b> " + String(C.pages_moyennes).replace(".",",") : ""}</p>
+      ${te ? "<h4>Étapes du parcours</h4>" + te : ""}
+      ${cl ? "<h4>Boutons les plus cliqués</h4>" + cl : ""}
+      <h4>Problèmes rencontrés par tes visiteurs</h4>${pb}</div></div>`;
   } else if (k === "historique"){ const S = state.mode==="saas"; titre = S ? "Historique des abonnements" : "Historique des ventes"; const L = state._histo;
     if (L === null || L === undefined) return `<div class="sp np-scroll"><div class="ttl">${titre}</div><div class="sc"><p>Chargement…</p></div></div>`;
     const dt = s => { try { return new Date(s).toLocaleString("fr-FR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}).replace(",",""); } catch(e){ return ""; } };
@@ -2052,6 +2066,9 @@ function listeHTML(key){
   return `<div class="sp np-scroll"><div class="ttl">${titre}</div><div class="sc">${total ? rows : "<p>Rien à afficher : aucune donnée reçue sur cette période.</p>"}<p style="opacity:.6;font-size:24px">Données réellement reçues de ton site connecté.</p></div></div>`;
 }
 document.addEventListener("click", e => { const l = e.target.closest("[data-liste]"); if (!l) return;
+  if (l.dataset.liste === "comportement"){ state._comp = null; openSub("liste:comportement","analyse");
+    const jj = ({"7 derniers jours":7,"30 derniers jours":30,"90 derniers jours":90})[state.analyse.periode]||30;
+    NovaData.comportement(jj).then(r => { state._comp = r || {}; const t = document.querySelector("#view-sub .ttl"); if (t && /Comportement/.test(t.textContent)) openSub("liste:comportement","analyse"); }); return; }
   if (l.dataset.liste === "historique"){ state._histo = null; openSub("liste:historique","analyse");
     NovaData.historique(({"7 derniers jours":7,"30 derniers jours":30,"90 derniers jours":90})[state.analyse.periode]||30).then(r => { state._histo = r; if (document.querySelector("#view-sub .ttl") && /Historique/.test(document.querySelector("#view-sub .ttl").textContent)) openSub("liste:historique","analyse"); }); return; }
   openSub("liste:"+l.dataset.liste, "analyse"); });
