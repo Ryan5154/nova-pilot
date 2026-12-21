@@ -1,12 +1,13 @@
 <!DOCTYPE html>
+<!-- Nova Pilot - version 21 décembre (navigation rapide) -->
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Nova Pilot</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/roboto@5.0.8/latin-400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/roboto@5.0.8/latin-500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/roboto@5.0.8/latin-700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/roboto@5.0.8/latin-400.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/roboto@5.0.8/latin-500.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/roboto@5.0.8/latin-700.css" media="print" onload="this.media='all'">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
   /* Écran STATIQUE : aucune barre de défilement, aucun glissement */
   html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#000;overscroll-behavior:none;touch-action:none;position:fixed;inset:0}
@@ -486,23 +487,27 @@ function render(){
   renderJarvis();
   renderAnalyse();
   renderParametres();
-  fitText();
+  delete _fk._h; fitText();
 }
 
 /* Réduit automatiquement un texte s'il dépasserait de sa carte */
-function fitText(){
-  document.querySelectorAll("[data-fit]").forEach(el => {
+function fitText(r){
+  const els = Array.isArray(r) ? r : [...(r||document).querySelectorAll("[data-fit]")];
+  const vis = els.filter(el => el.getClientRects().length);
+  vis.forEach(el => {                                   /* 1) on remet tout à zéro (écritures groupées) */
     const c = el.dataset.c === "1";
     el.style.transformOrigin = c ? "center center" : "left center";
-    const base = c ? "translate(-50%,-50%)" : "translateY(-50%)";
-    el.style.transform = base;
-    const max = +el.dataset.fit, w = el.offsetWidth;
-    if (w > max) el.style.transform = base + ` scale(${max/w})`;
+    el.style.transform = c ? "translate(-50%,-50%)" : "translateY(-50%)";
+  });
+  const ws = vis.map(el => el.offsetWidth);             /* 2) une seule lecture */
+  vis.forEach((el, i) => {                              /* 3) on réduit ce qui dépasse */
+    const max = +el.dataset.fit, w = ws[i];
+    if (w > max) el.style.transform += ` scale(${max/w})`;
   });
 }
 
-function fitCards(){
-  document.querySelectorAll("#stage > section, #stage .view, #stage [id^=view-]").forEach(v => {
+function fitCards(root){
+  (root ? [root] : document.querySelectorAll("#stage > section, #stage .view, #stage [id^=view-]")).forEach(v => {
     if (!v.offsetWidth) return;
     const C = [...v.querySelectorAll(".card,.a-panel,.j-head,.lockcard,.pcard,button")].map(e => { const st = e.style; const l = parseFloat(st.left), t = parseFloat(st.top), w = parseFloat(st.width) || e.offsetWidth, h = parseFloat(st.height) || e.offsetHeight; return (isNaN(l)||isNaN(t)||w<60||h<50) ? null : [l,t,w,h]; }).filter(Boolean);
     v.querySelectorAll(".t").forEach(el => {
@@ -517,8 +522,37 @@ function fitCards(){
     });
   });
 }
-const _fit0 = fitText; fitText = function(){ _fit0(); try { fitCards(); } catch(e){} };
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitText);
+/* ---- VITESSE : chaque écran est ajusté UNE seule fois (puis mémorisé), les autres écrans sont préparés en arrière-plan ---- */
+const _fit0 = fitText;
+let _fk = {}, _idle = 0;
+const _moV = new MutationObserver(ms => ms.forEach(m => { if (m.target && m.target.id) delete _fk[m.target.id]; }));
+document.querySelectorAll("#stage .view").forEach(v => _moV.observe(v, {childList:true}));
+function fitVue(v){
+  if (!v) return;
+  _moV.takeRecords().forEach(m => { if (m.target && m.target.id) delete _fk[m.target.id]; });
+  if (_fk[v.id]) return; _fk[v.id] = 1;
+  try { _fit0(v); fitCards(v); } catch(e){}
+}
+function fitHors(){ try { _fit0([...document.querySelectorAll("[data-fit]")].filter(e => !e.closest(".view"))); } catch(e){} }
+function prefit(){
+  const list = [...document.querySelectorAll("#stage .view")].filter(v => v.id !== "view-sub" && !v.classList.contains("on") && !_fk[v.id]);
+  (function next(){
+    const v = list.shift(); if (!v) return;
+    if (!_fk[v.id] && !v.classList.contains("on")){
+      v.style.display = "block"; v.style.visibility = "hidden"; v.style.pointerEvents = "none";
+      try { fitVue(v); } catch(e){}
+      v.style.display = ""; v.style.visibility = ""; v.style.pointerEvents = "";
+    }
+    (window.requestIdleCallback ? requestIdleCallback(next, {timeout:400}) : setTimeout(next, 80));
+  })();
+}
+fitText = function(){
+  fitVue(document.querySelector("#stage .view.on"));
+  if (!_fk._h){ _fk._h = 1; fitHors(); }
+  clearTimeout(_idle); _idle = setTimeout(prefit, 300);
+};
+function fitToutRefaire(){ _fk = {}; fitText(); }
+if (document.fonts){ if (document.fonts.ready) document.fonts.ready.then(fitToutRefaire); if (document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", () => { clearTimeout(_idle); _idle = setTimeout(fitToutRefaire, 120); }); }
 
 /* =====================================================================
    BANQUE DE QUESTIONS DE JARVIS  (100 % modifiable, aucune IA)
