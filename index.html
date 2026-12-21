@@ -97,7 +97,7 @@
 
   /* Header + Nav (toujours visibles) */
   #head{position:absolute;left:0;top:0;width:941px;height:0;z-index:7}  /* cloche et photo au-dessus de la page, donc cliquables */
-  #nav{z-index:5}
+  #nav{position:absolute;left:0;top:0;width:0;height:0;z-index:5}   /* la barre du bas reste AU-DESSUS des écrans (sinon les boutons ne répondent pas dans Chrome) */
   .navbtn{position:absolute;top:1503px;height:137px;z-index:6}
   .nl{font-size:27px;font-weight:600}
   .nitem{color:#fff;transition:color .2s,filter .2s}
