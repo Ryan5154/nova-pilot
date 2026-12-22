@@ -1,10 +1,13 @@
 <!DOCTYPE html>
-<!-- Nova Pilot - version 22 décembre (navigation rapide + copie des clés) -->
+<!-- Nova Pilot - version 22 décembre (navigation rapide + copie des clés + nouvelle page de présentation) -->
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Nova Pilot</title>
+<meta name="description" content="Nova Pilot : sache si ton site va bien, combien tu perds et quoi faire. Pour les SaaS et boutiques en ligne. Essai gratuit 7 jours, en FCFA.">
+<meta property="og:title" content="Nova Pilot - pilote ton activité en ligne">
+<meta property="og:description" content="Score du jour, argent perdu, site en panne et conseils de Jarvis. Essai gratuit 7 jours.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/roboto@5.0.8/latin-400.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/roboto@5.0.8/latin-500.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/roboto@5.0.8/latin-700.css" media="print" onload="this.media='all'">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -226,6 +229,19 @@ table.ev{width:100%;border-collapse:collapse;font-size:.85em}table.ev td{padding
 .lp-foot{display:flex;align-items:center;gap:12px;padding:22px 18px 6px;color:#9fd8ff;font-style:italic;font-size:15px;text-align:center}
 .lp-foot i{flex:1;height:1.5px;background:linear-gradient(90deg,transparent,#3a8bff)}.lp-foot i:last-child{background:linear-gradient(270deg,transparent,#3a8bff)}
 .lp-login2{text-align:center;padding:10px 0 40px;font-size:15px;color:#c8d6ff}.lp-login2 a{color:#6fd6ff;font-weight:700}
+.lp-grid.one{grid-template-columns:1fr}
+.lp-steps{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.lp-steps div{display:flex;gap:14px;align-items:center;padding:14px;border-radius:20px;border:1.5px solid #2a6fd8aa;background:linear-gradient(135deg,#0b1d6a88,#07103a)}
+.lp-steps span{flex:none;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#1ad0ff,#7a4bff);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+.lp-steps p{margin:0;font-size:15px;line-height:1.4;color:#c8d6ff}.lp-steps b{color:#fff;font-size:17px}
+.lp-price{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
+.lp-price>div{padding:18px;border-radius:22px;border:1.5px solid #3a7bff;text-align:left}
+.lp-price .pa{background:linear-gradient(135deg,#0a58b8aa,#07103a)}.lp-price .pb{background:linear-gradient(135deg,#7a2bd8aa,#1a0a4a);border-color:#9a6bff}.lp-price .pc{background:linear-gradient(135deg,#e8920f66,#1a1008);border-color:#e8a02f}
+.lp-price small{display:block;font-size:13px;letter-spacing:.6px;text-transform:uppercase;color:#cfe0ff}.lp-price b{display:block;font-size:30px;margin:2px 0}.lp-price p{margin:0;font-size:15px;color:#e1ebff}
+.lp-faq details{margin:10px 0;border-radius:16px;border:1.5px solid #2a4fd088;background:#0a1450aa;padding:2px 14px}
+.lp-faq summary{cursor:pointer;padding:14px 0;font-weight:700;font-size:16px;list-style:none}.lp-faq summary::-webkit-details-marker{display:none}
+.lp-faq summary:after{content:"+";float:right;color:#6fd6ff;font-size:22px;line-height:1}.lp-faq details[open] summary:after{content:"–"}
+.lp-faq p{margin:0 0 14px;font-size:15px;line-height:1.5;color:#c8d6ff}
 .gstep{display:flex;align-items:center;gap:12px;margin:0 0 10px;font-size:1.15em}.gstep span{flex:none;width:2em;height:2em;border-radius:50%;background:linear-gradient(135deg,#1ad0ff,#7a4bff);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff}
 .gbox{margin-top:12px;padding:14px;border-radius:16px;background:#0e2a6a66;border:1.5px dashed #4aa8ff;line-height:1.45}
 .gl{padding-left:1.3em;line-height:1.5}.gl li{margin:.45em 0}
@@ -1796,33 +1812,33 @@ const NP2 = {
         <button class="lp-login" data-npa="auth" data-m="login">Se connecter</button></header>
 
       <section class="lp-hero">
-        <div class="lp-badge"><i></i> Une vision claire. Des décisions éclairées.</div>
-        <h1>Prenez le contrôle de <em>votre activité</em> !</h1>
-        <p class="lp-sub">Nova Pilot est fait pour les <b>SaaS</b> et les <b>boutiques en ligne</b> : voyez vos visiteurs, votre conversion et vos pertes, et laissez Jarvis vous dire quoi faire.</p>
-        <ul class="lp-checks"><li>${chk}Comprenez vos données</li><li>${chk}Détectez les problèmes</li><li>${chk}Améliorez vos résultats</li></ul>
-        <div class="lp-cta">${CTA("Commencer gratuitement")}<a class="lp-ghost" href="#lp-feat" data-npa="scroll">Découvrir les fonctions</a></div>
+        <div class="lp-badge"><i></i> Pour les SaaS et les boutiques en ligne</div>
+        <h1>Ton site <em>perd de l'argent</em> sans que tu le saches ?</h1>
+        <p class="lp-sub">Nova Pilot te montre <b>combien tu perds</b>, te signale quand ton site <b>ne répond plus</b>, et <b>Jarvis te dit quoi faire</b>. En français, en FCFA.</p>
+        <ul class="lp-checks"><li>${chk}Un score de santé sur 100</li><li>${chk}L'argent perdu, en chiffres</li><li>${chk}Un conseil clair de Jarvis</li></ul>
+        <div class="lp-cta">${CTA("Essayer 7 jours gratuitement")}<a class="lp-ghost" href="#lp-feat" data-npa="scroll">Voir les 6 raisons</a></div>
         <div class="lp-note">Essai gratuit 7 jours · Sans carte bancaire<br><b>Puis 5 000 FCFA pour 1 mois</b>, payé par Mobile Money</div>
       </section>
 
       <section class="lp-sec" id="lp-feat">
-        <div class="lp-grid">
-          ${card(ic.bars,"Conversion","Voyez combien de visiteurs deviennent clients, d'où ils viennent et à quelle étape ils partent.")}
-          ${card(ic.shield,"Pertes et dysfonctionnements","Erreurs, lenteurs, pages cassées, paiements échoués : repérez-les avant qu'ils ne vous coûtent des clients.","v")}
-          ${card(ic.brain,"Jarvis, votre assistant","Des conseils pratiques en français, adaptés à chaque écran, sans jargon.","v")}
-          ${card(ic.bolt,"Alertes","Jarvis vous signale dans l'application dès qu'un problème important est détecté.")}
+        <h2>6 raisons de choisir <em>Nova Pilot</em></h2>
+        <div class="lp-grid one">
+          ${card(ic.brain,"1. Jarvis te dit quoi faire","Pas seulement des graphiques : un constat, la cause probable, l'action à faire et comment mesurer le résultat. Sans jargon.","v")}
+          ${card(ic.bolt,"2. Ton site ne répond plus ? Tu le sais","Nova Pilot surveille ton site et te le signale quand il ne répond plus, avant que tes clients ne partent.")}
+          ${card(ic.shield,"3. L'argent que tu perds, chiffré","Paniers abandonnés, paiements échoués, annulations : tu vois le montant perdu, pas seulement le nombre.","v")}
+          ${card(ic.target,"4. Le score du jour sur 100","En 3 secondes, tu sais si ton activité va bien ou mal, avec son évolution depuis hier.")}
+          ${card(ic.clock,"5. Connecté en 5 minutes","Tu copies un code, tu le colles sur ton site, c'est fait. Tout est en français et en FCFA, avec de l'aide sur WhatsApp.","v")}
+          ${card(ic.bars,"6. Alertes + essai gratuit de 7 jours","Les incidents importants te sont signalés. Tu essaies tout pendant 7 jours, sans carte bancaire.")}
         </div>
-        <div class="lp-up"><div><h2>Passez à un <em>niveau supérieur</em> !</h2><p>Rejoignez Nova Pilot et donnez un nouvel élan à votre activité dès aujourd'hui.</p></div></div>
-        <div class="lp-cta c">${CTA("Commencer gratuitement")}</div>
+        <div class="lp-cta c">${CTA("Essayer 7 jours gratuitement")}</div>
       </section>
 
-      <section class="lp-sec lp-two">
-        <h2>Passez à la vitesse supérieure avec <em>Nova Pilot</em> !</h2>
-        <p class="lp-sub">Transformez vos données en décisions <b>stratégiques</b> et faites grandir votre activité en toute confiance.</p>
-        <div class="lp-grid">
-          ${card(ic.clock,"Gain de temps","Des chiffres clairs, sans configuration compliquée.")}
-          ${card(ic.target,"Meilleures décisions","Bénéficiez de conseils pratiques et personnalisés.","v")}
-          ${card(ic.shield,"Sécurité renforcée","Vos données sont protégées et votre activité sécurisée.","v")}
-          ${card(ic.grow,"Croissance durable","Optimisez vos performances et atteignez vos objectifs.")}
+      <section class="lp-sec">
+        <h2>Comment ça marche ? <em>3 étapes</em></h2>
+        <div class="lp-steps">
+          <div><span>1</span><p><b>Crée ton compte</b><br>Gratuit pendant 7 jours, sans carte bancaire.</p></div>
+          <div><span>2</span><p><b>Copie et colle ton code</b><br>Environ 5 minutes. Si tu bloques, on t'aide sur WhatsApp.</p></div>
+          <div><span>3</span><p><b>Découvre ton score</b><br>Tes visiteurs, tes pertes et les conseils de Jarvis arrivent dans ton Accueil.</p></div>
         </div>
       </section>
 
@@ -1830,13 +1846,36 @@ const NP2 = {
         <h2>Voici <em>ton Accueil</em></h2>
         <p class="lp-sub">En un coup d'œil : ton score du jour, tes visiteurs, ta conversion, tes revenus et les alertes importantes.</p>
         <div class="lp-phone"><div class="lp-notch"></div>${IMG.accueil?`<img src="${IMG.accueil}" alt="Aperçu de la page d'accueil de Nova Pilot">`:""}</div>
+        <p class="lp-note" style="margin:0 0 8px">Aperçu de l'application avec des chiffres d'exemple.</p>
         <ul class="lp-points"><li><b>Score du jour</b> : la santé de ton activité sur 100, en couleur.</li><li><b>Conversion</b> : combien de visiteurs deviennent clients.</li><li><b>Alertes</b> : Jarvis te dit quoi corriger en premier.</li></ul>
         <div class="lp-cta c">${CTA("Commencer gratuitement")}</div>
       </section>
 
+      <section class="lp-sec">
+        <h2>Les <em>offres</em></h2>
+        <div class="lp-price">
+          <div class="pa"><small>Essai</small><b>7 jours</b><p>Gratuit, tout est débloqué.</p></div>
+          <div class="pb"><small>Premium</small><b>5 000 FCFA</b><p>pour 1 mois, par Mobile Money. Analyse complète et Jarvis.</p></div>
+          <div class="pc"><small>Version de base</small><b>Gratuit</b><p>Ton tableau de bord de base reste disponible.</p></div>
+        </div>
+        <div class="lp-cta c">${CTA("Commencer l'essai gratuit")}</div>
+      </section>
+
+      <section class="lp-sec">
+        <h2>Questions <em>fréquentes</em></h2>
+        <div class="lp-faq">
+          <details><summary>Faut-il savoir programmer ?</summary><p>Non. Tu copies un code et tu le colles sur ton site, avec des instructions pour Shopify, WordPress et les sites en HTML. Si tu bloques, on t'aide sur WhatsApp.</p></details>
+          <details><summary>Que voit le code de suivi ?</summary><p>Il compte les visiteurs, d'où ils viennent et la vitesse de ton site. Il ne voit jamais les mots de passe ni ce que tes clients écrivent dans les formulaires.</p></details>
+          <details><summary>Jarvis, c'est une intelligence artificielle ?</summary><p>Jarvis analyse tes vrais chiffres et te donne des conseils clairs. Il n'invente rien : sans données, il le dit.</p></details>
+          <details><summary>Comment payer le Premium ?</summary><p>Par Mobile Money. Ton compte Premium est activé après confirmation de ton paiement.</p></details>
+          <details><summary>Et si je ne paie pas après l'essai ?</summary><p>Tu gardes la version de base gratuite. L'Analyse complète et Jarvis se verrouillent jusqu'à ton abonnement.</p></details>
+        </div>
+        <div class="lp-cta c"><a class="lp-ghost" href="${wa("Bonjour, j'ai une question sur Nova Pilot")}" target="_blank" rel="noopener">💬 Une question ? Écris-nous sur WhatsApp</a></div>
+      </section>
+
       <section class="lp-sec lp-join">
         <div class="lp-joinbox"><img class="lp-crown" src="${IMG.crown}" alt="" width="84">
-          <h2>Rejoignez dès maintenant la communauté <em>Nova Pilot</em> !</h2><p>Et donnez un nouvel élan à votre activité.</p>
+          <h2>Rejoins dès maintenant <em>Nova Pilot</em> !</h2><p>Et donne un nouvel élan à ton activité.</p>
           ${CTA("Commencer gratuitement")}</div>
         <img class="lp-robot" src="${IMG.robot2}" alt="">
       </section>
