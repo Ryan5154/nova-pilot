@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Nova Pilot - version 21 décembre (navigation rapide) -->
+<!-- Nova Pilot - version 22 décembre (navigation rapide + copie des clés) -->
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
@@ -1760,6 +1760,12 @@ function copier(txt, msgId){
   try { navigator.clipboard.writeText(txt).then(ok, fb); } catch(e){ fb(); }
   function fb(){ const t = document.getElementById("np-code"); if (t){ t.select(); try { document.execCommand("copy"); ok(); } catch(e){} } }
 }
+function copierTexte(txt, msgId, okTxt){
+  const m = document.getElementById(msgId);
+  const ok = () => { if (m){ m.style.color = "#4dff8f"; m.textContent = okTxt || "✔ Copié !"; } };
+  const fb = () => { try { const t = document.createElement("textarea"); t.value = txt; t.style.cssText = "position:fixed;left:0;top:0;opacity:0"; document.body.appendChild(t); t.focus(); t.select(); t.setSelectionRange(0, t.value.length); const r = document.execCommand("copy"); t.remove(); if (r) ok(); else if (m){ m.style.color = "#ff8a94"; m.textContent = "Copie impossible : touche longtemps la clé affichée puis « Copier »."; } } catch(e){ if (m){ m.style.color = "#ff8a94"; m.textContent = "Copie impossible : touche longtemps la clé affichée puis « Copier »."; } } };
+  try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, fb); else fb(); } catch(e){ fb(); }
+}
 function pwField(id, ph, auto){ return `<div class="pw"><input class="si" id="${id}" type="password" placeholder="${ph}" autocomplete="${auto||"current-password"}"><button type="button" class="eye" data-npa="eye" data-for="${id}" aria-label="Afficher / masquer">👁</button></div>`; }
 
 /* ===================== Écrans plein page : accueil, inscription, onboarding ===================== */
@@ -1937,6 +1943,8 @@ function connectHTML(){
       <details class="fq"><summary>❓ Ça ne devient pas vert</summary><div><ul class="gl"><li>As-tu bien <b>enregistré</b> puis <b>remis en ligne</b> ta page ?</li><li>Le code est-il avant <b>&lt;/body&gt;</b> et copié en entier (du premier &lt;script&gt; au dernier &lt;/script&gt;) ?</li><li>Attends 1 minute puis réessaie. Les données arrivent seulement quand quelqu'un visite ton site.</li><li>Toujours bloqué ? Écris-nous sur WhatsApp.</li></ul></div></details></div>
 
     <div class="sc">${step(4,"Plus tard (facultatif) : "+(shop?"suivre tes ventes":"suivre tes abonnements"))}
+      <div class="gbox"><b>🔓 Ma clé publique du site</b><br>Tu en auras besoin avec la clé secrète. Elle n'est pas secrète : tu peux la copier sans risque.<br><code id="np-pubk" style="word-break:break-all;font-size:17px;color:#fff;user-select:all">${esc((state.site||{}).cle_publique||"(en cours de chargement…)")}</code>
+        <button class="sbtn big alt" data-npa="copypub" style="margin-top:10px">📋 Copier ma clé publique</button><div class="smsg" id="np-pubm"></div></div>
       <div class="gbox"><b>🔑 C'est quoi, la « clé secrète serveur » ?</b><br>Imagine la <b>clé de ta caisse</b>. Le code de suivi (étape 1) peut compter les visiteurs, mais il est visible par tout le monde. Si on lui laissait écrire l'argent, n'importe qui pourrait envoyer de <b>fausses ventes</b> et fausser tes chiffres.<br>La clé secrète est la preuve que c'est <b>bien ton site</b> qui annonce ${shop?"une vente":"un abonnement"}. Sans elle, Nova Pilot refuse les montants.</div>
       <p><b>À quoi ça sert pour toi ?</b> Avec elle, Nova Pilot affiche tes <b>${shop?"ventes, revenus, produit qui se vend le mieux, paniers abandonnés":"abonnements, revenus, annulations"}</b>, les <b>paiements échoués</b>, les <b>remboursements</b> et la section <b>Pertes</b>. Sans elle, tu gardes les visiteurs, les sources, les pays et la vitesse, mais l'argent reste à 0.</p>
       <p><b>Est-ce obligatoire ?</b> Non. Tu peux commencer sans, et la faire plus tard.</p>
@@ -1963,7 +1971,9 @@ document.addEventListener("click", async e => {
   if (k === "verif"){ const m = document.getElementById("np-vm"); m.style.color="#ffd666"; m.textContent="Vérification…"; await NovaData.refreshSite();
     const e2 = $("#np-cxs"); if (e2) e2.outerHTML = statutHTML(); m.textContent = state.site && state.site.derniere_reception ? "Données reçues ✔" : "Rien reçu pour l'instant. Visite ton site puis réessaie."; }
   if (k === "cleserveur"){ const m = document.getElementById("np-ck"); m.style.color="#ffd666"; m.textContent="Création…"; const r = await NovaData.cleServeur();
-    if (r.erreur){ m.style.color="#ff8a94"; m.textContent=r.erreur; } else { m.style.color="#4dff8f"; m.innerHTML = "✔ Ta clé secrète (affichée UNE SEULE FOIS, copie-la maintenant) :<br><code style='word-break:break-all;font-size:17px;color:#fff'>"+esc(r.cle)+"</code><br><span style='color:#ffd666'>Garde-la comme un mot de passe. Si tu la perds, recrée-en une (l'ancienne cessera de marcher).</span>"; } }
+    if (r.erreur){ m.style.color="#ff8a94"; m.textContent=r.erreur; } else { m.style.color="#4dff8f"; window._npSecret = r.cle; m.innerHTML = "✔ Ta clé secrète (affichée UNE SEULE FOIS, copie-la maintenant) :<br><code style='word-break:break-all;font-size:17px;color:#fff;user-select:all'>"+esc(r.cle)+"</code><br><button class='sbtn big' data-npa='copysecret' style='margin:10px 0'>📋 Copier ma clé secrète</button><div class='smsg' id='np-cs'></div><span style='color:#ffd666'>Garde-la comme un mot de passe. Si tu la perds, recrée-en une (l'ancienne cessera de marcher).</span>"; } }
+  if (k === "copysecret"){ if (window._npSecret) copierTexte(window._npSecret, "np-cs", "✔ Clé secrète copiée ! Colle-la dans tes notes."); }
+  if (k === "copypub"){ const pk = (state.site||{}).cle_publique; if (pk) copierTexte(pk, "np-pubm", "✔ Clé publique copiée !"); else { const mm = document.getElementById("np-pubm"); if (mm){ mm.style.color="#ff8a94"; mm.textContent="Clé pas encore chargée, réessaie dans quelques secondes."; } } }
   if (false){ const m = document.getElementById("np-vm"); m.style.color="#ffd666"; m.textContent="Envoi…"; const r = await NovaData.sendTest(); m.style.color = r.erreur ? "#ff8a94" : "#4dff8f"; m.textContent = r.erreur || "Signal reçu ✔"; const e2 = $("#np-cxs"); if (e2) e2.outerHTML = statutHTML(); }
   if (k === "launch"){
     if (!(state.site && state.site.derniere_reception) && !confirm("Aucune donnée n'est encore reçue. Lancer quand même ? (Tu pourras terminer plus tard dans Paramètres › Connexion.)")) return;
