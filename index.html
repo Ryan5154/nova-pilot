@@ -171,6 +171,33 @@ table.ev{width:100%;border-collapse:collapse;font-size:.85em}table.ev td{padding
 .sp{position:absolute;left:22px;top:306px;width:896px;height:1190px;padding:0 6px 70px;font-size:30px;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 .sp::-webkit-scrollbar{width:0}
 .sp .ttl{font-size:46px;font-weight:800;margin:0 0 20px;padding-left:4px}
+/* Parcours : un visiteur après l'autre */
+.pv-tiles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:0 0 22px}
+.pv-tile{border:3px solid var(--c);border-radius:30px;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 22%,#0a1650),#050a28);padding:18px 8px;text-align:center;box-shadow:0 0 16px color-mix(in srgb,var(--c) 35%,transparent)}
+.pv-tile b{display:block;font-size:54px;line-height:1.05}.pv-tile span{display:block;font-size:24px;opacity:.9}.pv-tile small{display:block;font-size:21px;opacity:.65;margin-top:4px}
+.pv-chips{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 22px}
+.pv-chips button{border:3px solid #2f5fd0;background:#0a1450;color:#fff;border-radius:40px;padding:12px 22px;font-size:25px;font-weight:700;font-family:inherit}
+.pv-chips button.on{border-color:#ffc83d;background:#2a1e06;box-shadow:0 0 12px #ffc83d55}
+.pv{border:3px solid color-mix(in srgb,var(--c) 70%,#2a5be0);border-left-width:14px;border-radius:34px;background:linear-gradient(120deg,#0b1a5c,#050c30);margin-bottom:18px;box-shadow:0 0 16px color-mix(in srgb,var(--c) 28%,transparent);overflow:hidden}
+.pv-h0{display:flex;align-items:center;gap:18px;width:100%;padding:20px 20px 10px;background:none;border:0;color:#fff;text-align:left;font:inherit;cursor:pointer}
+.pv-av{flex:none;width:76px;height:76px;border-radius:50%;border:3px solid var(--c);background:#00000055;display:flex;align-items:center;justify-content:center;font-size:38px;box-shadow:0 0 12px var(--c)}
+.pv-m{flex:1;min-width:0;font-size:28px;line-height:1.3}.pv-m b{font-size:31px;margin-right:10px}
+.pv-b{display:inline-block;font-size:21px;font-weight:800;padding:3px 14px;border-radius:20px;border:2px solid var(--c);color:var(--c);background:#00000055;vertical-align:middle}
+.pv-sub{font-size:23px;opacity:.85;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pv-ic{display:inline-block;width:30px;height:30px;vertical-align:middle}
+.pv-r{flex:none;font-size:22px;opacity:.85;text-align:right}.pv-r i{display:block;font-style:normal;font-size:34px;transition:transform .2s}
+.pv.open .pv-r i{transform:rotate(180deg)}
+.pv-steps{display:flex;gap:8px;padding:6px 20px 8px}
+.pv-s{flex:1;text-align:center;font-size:20px;font-weight:700;padding:6px 4px;border-radius:14px;background:#ffffff14;color:#ffffff66;border:2px solid transparent}
+.pv-s.on{background:color-mix(in srgb,var(--c) 25%,#050a28);color:#fff;border-color:var(--c);box-shadow:0 0 8px color-mix(in srgb,var(--c) 45%,transparent)}
+.pv-meta{padding:2px 22px 16px;font-size:22px;opacity:.7}
+.pv-tl{display:none;padding:4px 22px 20px;border-top:2px solid #ffffff1a;margin-top:2px}.pv.open .pv-tl{display:block}
+.pv-day{font-size:22px;font-weight:700;color:#ffd666;margin:14px 0 4px;text-transform:capitalize}
+.pv-ev{display:flex;align-items:flex-start;gap:12px;padding:8px 0;font-size:26px;line-height:1.3}
+.pv-h{flex:none;width:112px;font-variant-numeric:tabular-nums;opacity:.65;font-size:22px;padding-top:3px}
+.pv-dot{flex:none;width:16px;height:16px;border-radius:50%;margin-top:9px}
+.pv-t{flex:1;min-width:0}.pv-t code{font-size:22px;color:#9fd8ff;background:#00000055;padding:1px 8px;border-radius:8px}
+.pv-note{border:2px dashed #ffc83d88;border-radius:26px;padding:16px 20px;font-size:24px;line-height:1.4;margin:0 0 20px;background:#2a1e0622}
 /* Jarvis */
 .jq{display:flex;align-items:center;gap:22px;border:3px solid var(--c);border-left-width:14px;border-radius:34px;background:linear-gradient(110deg,#0b1a5c,#050c30);box-shadow:0 0 18px color-mix(in srgb,var(--c) 35%,transparent);padding:24px 26px;margin-bottom:18px;font-size:33px;font-weight:600;line-height:1.25;cursor:pointer}
 .jq .jq-p{flex:none;font-size:24px;font-weight:800;padding:6px 14px;border-radius:20px;border:2px solid var(--c);color:var(--c);background:#00000055}
@@ -1019,7 +1046,7 @@ function tabVisiteurs(mode,td,D){
 function funnelCard(mode,x,y,w,hh){
   const M = ((state.analyse.data[mode]||{}).metriques||{}), c = M.c || {};
   const steps = mode==="saas" ? [["Visiteurs",c.uniques,"#4aa8ff"],["Inscrits",c.inscriptions,"#b44bff"],["Abonnés",c.abonnes,"#2dff6e"]] : [["Visiteurs",c.uniques,"#4aa8ff"],["Paniers abandonnés",c.abandons,"#ffb020"],["Acheteurs",c.acheteurs,"#2dff6e"]];
-  let s = panel(x,y,w,hh,"purple") + panelTitle(x,y,AI.target("#c04bff","#7a6bff","#4aa8ff"),"Parcours des visiteurs",w-150) + `<button class="clk" data-liste="comportement" aria-label="Voir le comportement des visiteurs" style="left:${x}px;top:${y}px;width:${w}px;height:${hh}px;border-radius:40px;background:transparent;border:0;z-index:5"></button><i class="abs" style="left:${x+w-78}px;top:${y+16}px;width:54px;height:54px;border-radius:50%;border:2px solid #2f5fd0;color:#9fd8ff;font-size:34px;font-style:normal;display:flex;align-items:center;justify-content:center;pointer-events:none">›</i>`;
+  let s = panel(x,y,w,hh,"purple") + panelTitle(x,y,AI.target("#c04bff","#7a6bff","#4aa8ff"),"Parcours des visiteurs",w-175) + `<button class="clk" data-liste="parcours" aria-label="Voir le parcours de chaque visiteur" style="left:${x}px;top:${y}px;width:${w}px;height:${hh}px;border-radius:40px;background:transparent;border:0;z-index:5"></button><i class="abs" style="left:${x+w-78}px;top:${y+16}px;width:54px;height:54px;border-radius:50%;border:2px solid #2f5fd0;color:#9fd8ff;font-size:34px;font-style:normal;display:flex;align-items:center;justify-content:center;pointer-events:none">›</i>`;
   const top = Math.max(1, ...steps.map(r=>+r[1]||0));
   if (!M.c || !(+steps[0][1])) return s + TC(x+w/2,y+hh/2+26,"Pas encore assez de visiteurs",24,"opacity:.6","md",w-50);
   steps.forEach((r,i) => { const ry = y+112+i*52, bw = Math.max(8,(w-60)*Math.min(1,(+r[1]||0)/top));
@@ -1453,6 +1480,7 @@ const NovaData = (() => {
       state.jActions = state.jActions || {}; state.jActions[regle] = { regle, statut }; },
     async historique(j){ if (!sb || !site) return []; const { data } = await sb.rpc("nova_historique", { p_site: site.id, p_jours: j||30 }); return Array.isArray(data) ? data : []; },
     async comportement(j){ if (!sb || !site) return null; const { data } = await sb.rpc("nova_comportement", { p_site: site.id, p_jours: j||30 }); return data || null; },
+    async parcours(j){ if (!sb || !site) return null; const { data, error } = await sb.rpc("nova_parcours", { p_site: site.id, p_jours: j||30, p_limite: 50 }); return error ? null : (data || null); },
     async cleServeur(){ if (!sb || !site) return { erreur:"Aucun site connecté." }; const { data, error } = await sb.rpc("nova_cle_serveur", { p_site: site.id });
       return error ? { erreur:"Impossible de créer la clé pour le moment. Réessaie." } : { cle:data }; },
     async signOutAll(){ if (sb) await sb.auth.signOut({ scope:"global" }); },
@@ -2161,8 +2189,97 @@ function paysCard(x,y,w,hh,D){
 })();
 
 /* ===================== Listes complètes (Voir tout) ===================== */
+/* ---------- Parcours : un visiteur après l'autre ---------- */
+const PV_ST = { visiteur:["Visiteur","#4aa8ff","👤"], inscrit:["Inscrit","#b44bff","✍️"], panier:["Panier abandonné","#ffb020","🛒"], abonne:["Abonné","#2dff6e","💳"] };
+const PV_COL = ["#4aa8ff","#b44bff","#2dff6e"];
+const pvLabel = st => (st==="abonne" && state.mode!=="saas") ? "Acheteur" : (PV_ST[st]||PV_ST.visiteur)[0];
+const pvHeure = s => { try { return new Date(s).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",second:"2-digit"}); } catch(e){ return ""; } };
+const pvJour = s => { try { return new Date(s).toLocaleDateString("fr-FR",{weekday:"long",day:"2-digit",month:"2-digit"}); } catch(e){ return ""; } };
+const pvHM = s => { try { return new Date(s).toLocaleString("fr-FR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}).replace(",",""); } catch(e){ return ""; } };
+function pvIl(s){ const m = Math.round((Date.now()-new Date(s).getTime())/60000); if (!(m>=0)) return ""; if (m<1) return "à l'instant"; if (m<60) return "il y a "+m+" min"; const h = Math.round(m/60); if (h<24) return "il y a "+h+" h"; return "il y a "+Math.round(h/24)+" j"; }
+function pvDuree(sec){ sec = Math.round(sec||0); if (!(sec>0)) return ""; return sec>=60 ? Math.floor(sec/60)+" min "+String(sec%60).padStart(2,"0")+" s" : sec+" s"; }
+const PV_ETAPE = { produit_vu:"A regardé un produit", prix_vu:"A regardé les prix", panier:"Est allé au panier", paiement:"A commencé à payer", commande_ok:"Commande réussie ✓" };
+function pvEvent(e, premiere){
+  const g = e.g ? ` <code>${esc(e.g)}</code>` : "", m = (+e.m>0) ? " · "+MN(e.m) : "", p = e.p ? " : "+esc(e.p) : "";
+  switch (e.k){
+    case "visite": return premiere ? ["#4aa8ff","🚪","Arrive sur le site"+g] : ["#4aa8ff","📄","Page vue"+g];
+    case "activite":
+      if (e.x==="clic") return ["#7a6bff","👆","A cliqué sur « "+esc(e.p||"un bouton")+" »"];
+      if (e.x==="etape") return ["#7a6bff","🧭",esc(PV_ETAPE[e.p]||("Étape : "+(e.p||"")))];
+      if (e.x==="temps") return ["#8a94c8","⏱️","A quitté le site après "+(pvDuree((e.d||0)/1000)||"quelques secondes")];
+      return ["#7a6bff","•",esc(e.x||"Activité")];
+    case "inscription": return ["#b44bff","✍️","S'est inscrit(e)"];
+    case "activation": return ["#b44bff","⚡","A activé son compte"];
+    case "essai": return ["#b44bff","🎁","A démarré un essai"];
+    case "abonnement": return ["#2dff6e","💳","S'est abonné(e)"+p+m];
+    case "vente": return ["#2dff6e","🛍️","A acheté"+p+m];
+    case "changement_abonnement": return ["#2dff6e","🔁","A changé d'offre"+p];
+    case "annulation": return ["#ff8a94","🚫","A annulé son abonnement"];
+    case "remboursement": return ["#ff8a94","↩️","Remboursement"+m];
+    case "paiement_echoue": return ["#ff2a4a","⚠️","Paiement échoué"+m];
+    case "achat_abandonne": return ["#ffb020","🛒","A abandonné son panier"+p];
+    case "incident": return [e.n==="Critique"?"#ff2a4a":"#ffb020","⚠️","Problème rencontré : "+esc(e.x||"")];
+  }
+  return ["#8a94c8","•",esc(e.k||"")];
+}
+function pvCard(v){
+  const st = PV_ST[v.statut] || PV_ST.visiteur, col = st[1], S = state.mode==="saas";
+  const id4 = String(v.id||"").replace(/[^A-Za-z0-9]/g,"").slice(-4).toUpperCase() || "----";
+  const evs = v.evenements || [], tronque = evs.length >= 40;
+  let premiere = !tronque, jour = "", tl = "";
+  evs.forEach(e => { const j = pvJour(e.t); if (j !== jour){ jour = j; tl += `<div class="pv-day">${esc(j)}</div>`; }
+    const r = pvEvent(e, premiere && e.k==="visite"); if (e.k==="visite") premiere = false;
+    tl += `<div class="pv-ev"><span class="pv-h">${pvHeure(e.t)}</span><span class="pv-dot" style="background:${r[0]};box-shadow:0 0 10px ${r[0]}"></span><span class="pv-t">${r[1]} ${r[2]}</span></div>`; });
+  if (tronque) tl = `<div class="pv-day" style="text-transform:none;opacity:.8">Les 40 dernières actions</div>` + tl;
+  const on = [true, !!v.inscrit_le || v.statut==="inscrit", !!v.abonne_le];
+  const names = ["Visiteur","Inscrit", S?"Abonné":"Acheteur"];
+  const steps = names.map((n,i) => `<span class="pv-s${on[i]?" on":""}" style="--c:${PV_COL[i]}">${on[i]?"✓ ":""}${n}</span>`).join("");
+  const src = v.source || "direct", pays = v.pays ? esc(paysNom(v.pays)) : "Pays inconnu";
+  const meta = [`Premier passage ${pvHM(v.premier)}`, `${v.pages||0} page${(v.pages||0)>1?"s":""} vue${(v.pages||0)>1?"s":""}`, pvDuree(v.duree_s) ? "temps passé : "+pvDuree(v.duree_s) : "", v.nouveau ? "nouveau visiteur" : "déjà venu"].filter(Boolean).join(" · ");
+  return `<div class="pv" data-st="${esc(v.statut)}" style="--c:${col}">
+    <button class="pv-h0" data-pt><span class="pv-av" style="--c:${col}">${st[2]}</span>
+      <span class="pv-m"><b>Visiteur #${id4}</b><span class="pv-b" style="--c:${col}">${esc(pvLabel(v.statut))}</span><br>
+        <span class="pv-sub">${flag(v.pays)} ${pays} · ${v.appareil==="ordinateur"?"💻":"📱"} · <span class="pv-ic">${srcIcon(src)}</span> ${esc(srcLabel(src))}</span></span>
+      <span class="pv-r">${esc(pvIl(v.dernier))}<i>▾</i></span></button>
+    <div class="pv-steps">${steps}</div><div class="pv-meta">${esc(meta)}</div>
+    <div class="pv-tl">${tl || "<div class='pv-ev'>Aucune action détaillée.</div>"}</div></div>`;
+}
+function compBloc(C){
+  const E = C.etapes || {}, P = C.problemes || {}, ET = [["produit_vu","Ont vu un produit"],["prix_vu","Ont vu les prix"],["panier","Sont allés au panier"],["paiement","Ont commencé à payer"],["commande_ok","Commande réussie"]];
+  const row = (a,b) => `<div style="display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:2px solid #ffffff1a"><span style="min-width:0">${a}</span><b style="white-space:nowrap">${b}</b></div>`;
+  const te = ET.filter(e => E[e[0]] != null).map(e => row(e[1], NB(E[e[0]]) + " visiteur" + (E[e[0]]>1?"s":""))).join("");
+  const cl = (C.clics||[]).map(c => row(esc(c.nom), NB(c.n) + " clic" + (c.n>1?"s":""))).join("");
+  const tm = C.temps_moyen_s, tt = tm == null ? "—" : (tm >= 60 ? Math.floor(tm/60) + " min " + String(tm%60).padStart(2,"0") + " s" : tm + " s");
+  const pb = [["appels","Appels du site qui échouent"],["erreurs","Erreurs du site"],["fichiers","Images ou fichiers introuvables"],["pages404","Pages introuvables (404)"]].map(e => row(e[1], NB(P[e[0]]||0))).join("");
+  return `<div class="sc"><h3>Résumé de tous les visiteurs</h3><p><b>Temps moyen passé :</b> ${tt}${C.pages_moyennes ? " · <b>Pages par visite :</b> " + String(C.pages_moyennes).replace(".",",") : ""}</p>
+    ${te ? "<h4>Étapes du parcours</h4>" + te : ""}${cl ? "<h4>Boutons les plus cliqués</h4>" + cl : ""}<h4>Problèmes rencontrés par tes visiteurs</h4>${pb}</div>`;
+}
+function parcoursHTML(){
+  const S = state.mode==="saas", titre = "Parcours des visiteurs", P = state._parc, C = state._comp;
+  const wrap = body => `<div class="sp np-scroll"><div class="ttl">${titre}</div>${body}</div>`;
+  if (P === null || P === undefined) return wrap(`<div class="sc"><p>Chargement…</p></div>`);
+  if (P.premium === false) return wrap(`<div class="sc"><h3>🔒 Réservé à Pro</h3><p>Le parcours détaillé de chaque visiteur est inclus dans l'essai gratuit et dans l'abonnement Pro.</p><button class="sbtn" data-unlock>Passer à Pro</button></div>`);
+  if (P.erreur || !P.totaux) return wrap(`<div class="sc"><p>Impossible de charger le parcours pour le moment. Réessaie dans un instant.</p></div>`);
+  const T = P.totaux || {}, ST = T.statuts || {}, L = P.visiteurs || [], nv = +T.visiteurs || 0;
+  const pc = n => nv ? Math.round((+n||0)*100/nv) + " % des visiteurs" : "";
+  const tiles = `<div class="pv-tiles">
+    <div class="pv-tile" style="--c:#4aa8ff"><b>${NB(nv)}</b><span>Visiteurs</span><small>${esc(state.analyse.periode)}</small></div>
+    <div class="pv-tile" style="--c:#b44bff"><b>${NB(T.inscrits)}</b><span>Inscrits</span><small>${pc(T.inscrits)}</small></div>
+    <div class="pv-tile" style="--c:#2dff6e"><b>${NB(T.abonnes)}</b><span>${S?"Abonnés":"Acheteurs"}</span><small>${pc(T.abonnes)}</small></div></div>`;
+  const ch = [["tous","Tous",nv],["visiteur","Visiteurs",ST.visiteur],["inscrit","Inscrits",ST.inscrit]];
+  if (!S || +ST.panier > 0) ch.push(["panier","Paniers",ST.panier]);
+  ch.push(["abonne", S?"Abonnés":"Acheteurs", ST.abonne]);
+  const chips = `<div class="pv-chips">${ch.map((c,i) => `<button data-pf="${c[0]}" class="${i===0?"on":""}">${c[1]} (${NB(c[2]||0)})</button>`).join("")}</div>`;
+  const nr = +T.non_relies || 0;
+  const note = nr ? `<div class="pv-note">⚠️ ${nr} ${S?"abonnement":"vente"}${nr>1?"s":""} reçu${S?"":"e"}${nr>1?"s":""} de ton serveur ne ${nr>1?"sont":"est"} pas relié${S?"":"e"}${nr>1?"s":""} à un visiteur. Pour les relier, ton serveur doit envoyer l'identifiant du visiteur (<b>NovaPilot.visiteur</b> dans le navigateur).</div>` : "";
+  const liste = L.length ? L.map(pvCard).join("").replace('class="pv"', 'class="pv open"') : "";
+  const vide = `<div class="sc pv-vide" style="${L.length?"display:none":""}"><p>${L.length ? "Aucun visiteur dans cette catégorie." : "Aucun visiteur identifié sur cette période. Les parcours apparaissent dès que des visiteurs utilisent ton site avec le code de suivi à jour."}</p></div>`;
+  const plus = nv > L.length && L.length ? `<p style="opacity:.7;font-size:23px;text-align:center">Affichage des ${L.length} visiteurs les plus récents sur ${NB(nv)}.</p>` : "";
+  return wrap(tiles + chips + note + liste + vide + plus + (C ? compBloc(C) : "") + `<p style="opacity:.6;font-size:24px">Données réellement reçues de ton site connecté. Les visiteurs sont anonymes.</p>`);
+}
 function listeHTML(key){
   const k = key.split(":")[1], D = (state.analyse.data[state.mode]||{}), tab = state.analyse.tab, d = D[tab] || {};
+  if (k === "parcours") return parcoursHTML();
   let rows = "", titre = "", total = 0;
   if (k === "pays"){ titre = "Pays de provenance"; const L = (D.visiteurs||{}).pays_liste || [];
     rows = L.map(r => `<div style="display:flex;align-items:center;gap:18px;padding:16px 0;border-bottom:2px solid #ffffff1a"><span style="font-size:44px">${flag(r.code)}</span><span style="flex:1;font-weight:600">${esc(paysNom(r.code))}</span><span style="opacity:.8">${r.n} visiteur${r.n>1?"s":""}</span><b style="min-width:110px;text-align:right">${PC(r.pct)}</b></div>`).join(""); total = L.length;
@@ -2196,7 +2313,17 @@ function listeHTML(key){
     rows = L.map(r => `<div style="padding:16px 0;border-bottom:2px solid #ffffff1a"><div style="display:flex;justify-content:space-between;gap:12px"><b style="color:${col[r.niveau]||"#fff"}">${esc(({Moyen:"Important",Info:"À surveiller"})[r.niveau]||r.niveau||"")}</b><span style="opacity:.8;font-size:26px">${esc(r.date||"")}</span></div><div>${esc(r.texte)}</div></div>`).join(""); total = L.length; }
   return `<div class="sp np-scroll"><div class="ttl">${titre}</div><div class="sc">${total ? rows : "<p>Rien à afficher : aucune donnée reçue sur cette période.</p>"}<p style="opacity:.6;font-size:24px">Données réellement reçues de ton site connecté.</p></div></div>`;
 }
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-pt]"); if (t){ const c = t.closest(".pv"); if (c) c.classList.toggle("open"); return; }
+  const f = e.target.closest("[data-pf]"); if (f){ const w = f.closest(".sp"); if (!w) return; w.querySelectorAll("[data-pf]").forEach(b => b.classList.toggle("on", b===f));
+    const k = f.dataset.pf; let n = 0; w.querySelectorAll(".pv").forEach(c => { const ok = k==="tous" || c.dataset.st===k; c.style.display = ok ? "" : "none"; if (ok) n++; });
+    const v = w.querySelector(".pv-vide"); if (v){ v.style.display = n ? "none" : ""; } }
+});
 document.addEventListener("click", e => { const l = e.target.closest("[data-liste]"); if (!l) return;
+  if (l.dataset.liste === "parcours"){ state._parc = null; state._comp = null; openSub("liste:parcours","analyse");
+    const jj = ({"7 derniers jours":7,"30 derniers jours":30,"90 derniers jours":90})[state.analyse.periode]||30;
+    Promise.all([NovaData.parcours(jj), NovaData.comportement(jj)]).then(a => { state._parc = a[0] || { erreur:true }; state._comp = a[1] || null;
+      const t = document.querySelector("#view-sub .ttl"); if (t && /Parcours/.test(t.textContent)) openSub("liste:parcours","analyse"); }); return; }
   if (l.dataset.liste === "comportement"){ state._comp = null; openSub("liste:comportement","analyse");
     const jj = ({"7 derniers jours":7,"30 derniers jours":30,"90 derniers jours":90})[state.analyse.periode]||30;
     NovaData.comportement(jj).then(r => { state._comp = r || {}; const t = document.querySelector("#view-sub .ttl"); if (t && /Comportement/.test(t.textContent)) openSub("liste:comportement","analyse"); }); return; }

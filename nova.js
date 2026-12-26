@@ -48,6 +48,7 @@ try { fetch(URL, { method: "POST", body: body, keepalive: true, headers: { "Cont
 }
 window.NovaPilot = window.NovaPilot || {};
 window.NovaPilot.track = send;
+window.NovaPilot.visiteur = vid;                 // identifiant anonyme du visiteur : ton serveur peut l'envoyer avec un abonnement ou une vente pour relier cet achat à son parcours
 send("visite");
 window.addEventListener("load", function () {          // vitesse réelle de la page
 setTimeout(function () {
